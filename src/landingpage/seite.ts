@@ -4,7 +4,11 @@
 interface Meta {
   title: string;
   description: string;
+  // Pfad der Seite, z. B. "/preise/" – daraus werden canonical und og:url.
+  pfad: string;
 }
+
+const URL_BASIS = 'https://ctkhub.de';
 
 export function baueSeite(landingpage: string, sektion: string, meta: Meta): string {
   const teil = (von: string, bis: string) => {
@@ -24,7 +28,9 @@ export function baueSeite(landingpage: string, sektion: string, meta: Meta): str
     .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${meta.description}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${meta.title}">`)
-    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${meta.description}">`);
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${meta.description}">`)
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${URL_BASIS}${meta.pfad}">`)
+    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${URL_BASIS}${meta.pfad}">`);
 
   const header = aufStartseite(teil('<header', '</header>'));
   const kontaktUndFooter = aufStartseite(

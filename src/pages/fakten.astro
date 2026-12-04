@@ -1,0 +1,17 @@
+---
+// Fakten: Grounding-Seite für KI-Suche und Presse (src/landingpage/fakten-sektion.html).
+// Steckbrief, Module, Preise, Schnittstellen, Hersteller und FAQ als
+// maschinenlesbare Tabellen plus schema.org-JSON-LD.
+import landingpage from '../landingpage/index.html?raw';
+import sektion from '../landingpage/fakten-sektion.html?raw';
+import { baueSeite } from '../landingpage/seite';
+
+const seite = baueSeite(landingpage, sektion, {
+  title: 'CTK Business Hub – Fakten, Module und Preise auf einen Blick',
+  pfad: '/fakten/',
+  description:
+    'Steckbrief des CTK Business Hub: modulare Software fuer Zeiterfassung, Ticketing, Projekte und Inventar. Module, Preise ab 15 Euro je User, Schnittstellen und Hersteller.',
+});
+---
+
+<Fragment set:html={seite} />
