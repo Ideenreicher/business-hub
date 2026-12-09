@@ -1,0 +1,320 @@
+<style>
+    /* ── Fakten: Grounding-Seite für KI-Suche ─────────────────────────────
+       Inhalte als echte Tabellen, Definitionslisten und offen sichtbare
+       Frage-Antwort-Paare, damit Suchmaschinen und KI-Assistenten sie
+       zuverlässig auslesen können. Strukturierte Daten am Ende (JSON-LD). */
+    .fk-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #ffffff; border: 1px solid #dcf0ff; border-radius: 16px; font-size: 15px; line-height: 1.55; }
+    .fk-table caption { text-align: left; padding: 0 0 12px; font-size: 14px; color: var(--muted); }
+    .fk-table th, .fk-table td { text-align: left; vertical-align: top; padding: 14px 18px; border-bottom: 1px solid #e8f3fc; }
+    .fk-table tr:last-child th, .fk-table tr:last-child td { border-bottom: 0; }
+    .fk-table thead th:first-child { border-top-left-radius: 15px; }
+    .fk-table thead th:last-child { border-top-right-radius: 15px; }
+    .fk-table thead th { background: var(--band-brand); color: var(--brand); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .fk-table tbody th { font-weight: 700; color: var(--fg); width: 30%; }
+    .fk-table td { color: var(--muted); }
+    .fk-table td strong { color: var(--fg); }
+    .fk-wrap { width: 100%; overflow-x: auto; }
+    .fk-status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .fk-ok { background: #eef6dc; color: #4a6310; }
+    .fk-plan { background: #fff4e0; color: #8a5300; }
+    .fk-req { background: var(--band-brand); color: var(--brand); }
+    .fk-faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 16px; }
+    .fk-faq article { display: flex; flex-direction: column; gap: 10px; padding: 24px 22px; border-radius: 16px; background: #ffffff; border: 1px solid #dcf0ff; }
+    .fk-faq h3 { font-size: 17px; font-weight: 700; line-height: 1.35; color: var(--fg); }
+    .fk-faq p { font-size: 15px; line-height: 1.6; color: var(--muted); }
+    @media (max-width: 640px) {
+      .fk-table th, .fk-table td { padding: 12px 14px; }
+      .fk-table tbody th { width: 38%; }
+      .fk-3 thead { display: none; }
+      .fk-3 caption { display: block; padding: 16px 16px 4px; font-weight: 700; color: var(--brand); }
+      .fk-3, .fk-3 tbody, .fk-3 tr, .fk-3 th, .fk-3 td { display: block; width: 100% !important; }
+      .fk-3 tr { padding: 14px 0; border-bottom: 1px solid #e8f3fc; }
+      .fk-3 tr:last-child { border-bottom: 0; }
+      .fk-3 th, .fk-3 td { border-bottom: 0; padding: 4px 16px; }
+    }
+  </style>
+
+  <!-- ── FAKTEN: KURZPROFIL ─────────────────────────────────── -->
+  <section id="kurzprofil" style="width: 100%; background: linear-gradient(165deg, #eff8ff 0%, #f8fbfe 46%, #ffffff 100%); border-bottom: 1px solid var(--border); padding: clamp(52px, 6.5vw, 88px) clamp(20px, 4vw, 32px);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 760px; margin: 0 auto; text-align: center;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #dcf0ff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand);"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>Fakten auf einen Blick</span>
+        <h1 style="font-size: clamp(36px, 5.2vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; color: var(--fg); text-wrap: balance;">Was ist der CTK Business Hub?</h1>
+        <p style="font-size: 18px; line-height: 1.6; color: var(--muted); text-wrap: pretty;"><strong style="color: var(--fg);">Der CTK Business Hub ist eine webbasierte Unternehmenssoftware der CTK GmbH aus Greding (Bayern) für den digitalen Arbeitsalltag.</strong> Sie bündelt Zeiterfassung, Ticketing, Aufgaben- und Projektorganisation, Inventar- und Wartungsverwaltung sowie die Übergabe von Tätigkeiten an das ERP in einer Anwendung – mit einer Anmeldung und einer gemeinsamen Datenbasis.</p>
+        <p style="font-size: 14px; color: var(--muted);">Diese Seite fasst die überprüfbaren Fakten zum Produkt zusammen. Stand: <time datetime="2026-12">Dezember 2026</time>.</p>
+      </div>
+
+      <div class="fk-wrap">
+        <table class="fk-table">
+          <caption>Steckbrief CTK Business Hub</caption>
+          <tbody>
+            <tr><th scope="row">Produktname</th><td>CTK Business Hub (kurz: Business Hub)</td></tr>
+            <tr><th scope="row">Hersteller</th><td>CTK GmbH (CTK Gesellschaft für Computertechnologie mbH), An der Gredl 3, 91171 Greding, Deutschland – Teil der CTK Group</td></tr>
+            <tr><th scope="row">Kategorie</th><td>Modulare Business-Software: Zeiterfassung, Ticketsystem / IT-Service-Management, Aufgaben- und Projektmanagement, Inventar- und Vertragsverwaltung, Mitarbeiter- und Kundenportal</td></tr>
+            <tr><th scope="row">Zielgruppe</th><td>Unternehmen, die Arbeitszeit, Support-Vorgänge, Aufgaben und Geräte in einem System statt in Insellösungen führen möchten – mit Ansichten für Mitarbeiter, Teamleitung und externe Kunden</td></tr>
+            <tr><th scope="row">Nutzung</th><td>Im Webbrowser, per mobiler App und über Buchungsterminals; alle Zugänge arbeiten auf denselben Daten</td></tr>
+            <tr><th scope="row">Hosting &amp; Datenschutz</th><td>In Deutschland gehostet, DSGVO-konform. Der Hersteller ist nach ISO 27001 zertifiziert (geprüft durch den TÜV Süd).</td></tr>
+            <tr><th scope="row">Lizenzmodell</th><td>Benutzerlizenz je User und Monat (inklusive Ticketing), Zusatzmodule als feste Monatspauschale pro Unternehmen; alternativ reine Zeiterfassung je Zeiterfassungsuser</td></tr>
+            <tr><th scope="row">Einstiegspreis</th><td>Business Hub ab 15,00 € je User und Monat (ab 25 Usern); nur Zeiterfassung 2,50 € je Zeiterfassungsuser und Monat</td></tr>
+            <tr><th scope="row">ERP-Schnittstelle</th><td>mesonic WinLine (verfügbar); CTK ist seit 1999 Vertriebs- und Implementierungspartner von mesonic</td></tr>
+            <tr><th scope="row">Anpassungen</th><td>Eigene Entwicklungsabteilung bei CTK; Sonderwünsche und Spezialschnittstellen werden im Projekt geprüft und umgesetzt</td></tr>
+            <tr><th scope="row">Ursprung</th><td>Entstanden aus der 2010 von CTK entwickelten eigenen Software für IT-Service-Management</td></tr>
+            <tr><th scope="row">Ansprechpartner</th><td>David Werner, Vertrieb Business Software – <a href="mailto:david.werner@ctk-gmbh.de" style="color: var(--brand);">david.werner@ctk-gmbh.de</a>, <a href="tel:+49846364230" style="color: var(--brand);">+49 (8463) 64 23-0</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FAKTEN: MODULE ─────────────────────────────────────── -->
+  <section id="module-uebersicht" style="width: 100%; background: var(--band-brand); border-bottom: 1px solid #dcf0ff; padding: clamp(52px, 6.5vw, 88px) clamp(20px, 4vw, 32px);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 720px; margin: 0 auto; text-align: center;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #dcf0ff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand);"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>Module</span>
+        <h2 style="font-size: clamp(30px, 4.4vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; color: var(--fg); text-wrap: balance;">Welche Module gibt es?</h2>
+        <p style="font-size: 18px; line-height: 1.6; color: var(--muted); text-wrap: pretty;">Der Business Hub ist modular aufgebaut. Ticketing ist in der Grundlizenz enthalten, weitere Module werden einzeln dazugebucht. Eine Benutzerlizenz gibt Zugriff auf alle gebuchten Module.</p>
+      </div>
+
+      <div class="fk-wrap">
+        <table class="fk-table fk-3">
+          <caption>Module des CTK Business Hub mit Funktionsumfang und Lizenzierung</caption>
+          <thead>
+            <tr><th scope="col">Modul</th><th scope="col">Funktionsumfang</th><th scope="col">Lizenzierung</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Ticket (Ticketing)</th><td>Support-Vorgänge anlegen, priorisieren und zuweisen; Verlauf, Status und Kommunikation am Ticket; Tätigkeiten direkt auf das Ticket buchen</td><td>In der Grundlizenz enthalten</td></tr>
+            <tr><th scope="row">Anwesenheit (Zeiterfassung)</th><td>Kommen- und Gehen-Buchungen im Büro, im Homeoffice oder beim Kunden; Arbeitszeitkonto; Urlaubsanträge und Krankmeldungen; An- und Abwesenheitsübersicht; Auswertung geleisteter Stunden</td><td>2,50 € je Zeiterfassungsuser / Monat</td></tr>
+            <tr><th scope="row">Kundenportal fürs Ticketing</th><td>Zugang für externe Nutzer: eigenen Ticketstand prüfen, am Ticket kommunizieren, Serviceverträge und Geräte einsehen. Setzt Ticketing voraus; externe Nutzer brauchen keine Lizenz.</td><td>5,00 € / Monat pro Unternehmen</td></tr>
+            <tr><th scope="row">Inventar</th><td>Geräte (z. B. Notebook, PC, Smartphone), Seriennummern, Gerätestatus und Zuordnung</td><td>20,00 € / Monat pro Unternehmen</td></tr>
+            <tr><th scope="row">Wartungen</th><td>Serviceverträge verwalten, wiederkehrende Wartungsaufgaben planen und mit Tickets, To-dos und Inventar verknüpfen</td><td>20,00 € / Monat pro Unternehmen</td></tr>
+            <tr><th scope="row">Besprechungen</th><td>Besprechungsprotokolle mit den daraus entstehenden Aufgaben</td><td>10,00 € / Monat pro Unternehmen</td></tr>
+            <tr><th scope="row">Abrechnung</th><td>Gebuchte Tätigkeiten prüfen, freigeben und ohne Umweg über Excel an das ERP übergeben</td><td>15,00 € / Monat pro Unternehmen</td></tr>
+            <tr><th scope="row">To-do</th><td>Aufgaben mit Verantwortlichkeit und Frist, verknüpft mit Tickets, Besprechungen und Projekten</td><td>Lizenzfrei</td></tr>
+            <tr><th scope="row">Adressen</th><td>Firmen- und Kontaktverwaltung als gemeinsame Basis für Tickets, To-dos, Inventar, Wartungen und Besprechungen</td><td>Lizenzfrei</td></tr>
+            <tr><th scope="row">Unternehmenskommunikation</th><td>Unternehmensnews, wichtige Mitteilungen und Benachrichtigungen</td><td><span class="fk-status fk-plan">Geplant – noch nicht verfügbar</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FAKTEN: PREISE ─────────────────────────────────────── -->
+  <section id="preise-uebersicht" style="width: 100%; background: #ffffff; border-bottom: 1px solid var(--border); padding: clamp(52px, 6.5vw, 88px) clamp(20px, 4vw, 32px);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 720px; margin: 0 auto; text-align: center;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--band-brand); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand);"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"></circle></svg>Preise</span>
+        <h2 style="font-size: clamp(30px, 4.4vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; color: var(--fg); text-wrap: balance;">Was kostet der CTK Business Hub?</h2>
+        <p style="font-size: 18px; line-height: 1.6; color: var(--muted); text-wrap: pretty;">Monatliche Gesamtkosten = Benutzerlizenzen + gebuchte Modulpauschalen. Wer nur Zeiten erfassen möchte, bucht die Zeiterfassung allein – ohne Grundlizenz.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 24px; align-items: start;">
+        <div class="fk-wrap">
+          <table class="fk-table">
+            <caption>Grundlizenz Business Hub (inklusive Ticketing), gestaffelt nach Anzahl der User</caption>
+            <thead><tr><th scope="col">Anzahl User</th><th scope="col">Preis je User / Monat</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1–4 User</th><td><strong>20,00 €</strong></td></tr>
+              <tr><th scope="row">5–9 User</th><td><strong>18,00 €</strong></td></tr>
+              <tr><th scope="row">10–24 User</th><td><strong>16,00 €</strong></td></tr>
+              <tr><th scope="row">ab 25 User</th><td><strong>15,00 €</strong></td></tr>
+              <tr><th scope="row">über 500 User</th><td>Individuelles Angebot</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="fk-wrap">
+          <table class="fk-table">
+            <caption>Weitere Preisbestandteile</caption>
+            <thead><tr><th scope="col">Bestandteil</th><th scope="col">Preis</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Zeiterfassung</th><td><strong>2,50 €</strong> je Zeiterfassungsuser / Monat – zubuchbar oder allein nutzbar</td></tr>
+              <tr><th scope="row">Kundenportal</th><td><strong>5,00 €</strong> / Monat pro Unternehmen</td></tr>
+              <tr><th scope="row">Inventar</th><td><strong>20,00 €</strong> / Monat pro Unternehmen</td></tr>
+              <tr><th scope="row">Wartungen</th><td><strong>20,00 €</strong> / Monat pro Unternehmen</td></tr>
+              <tr><th scope="row">Besprechungen</th><td><strong>10,00 €</strong> / Monat pro Unternehmen</td></tr>
+              <tr><th scope="row">Abrechnung</th><td><strong>15,00 €</strong> / Monat pro Unternehmen</td></tr>
+              <tr><th scope="row">To-do, Adressen, externe Nutzer</th><td>Lizenzfrei</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p style="font-size: 15px; line-height: 1.6; color: var(--muted); text-align: center; max-width: 720px; margin: 0 auto;"><strong style="color: var(--fg);">Rechenbeispiel:</strong> 10 User mit Grundlizenz (10 × 16,00 €), 10 Zeiterfassungsuser (10 × 2,50 €) und das Modul Inventar (20,00 €) ergeben 205,00 € im Monat. Alle Werte laut <a href="/preise/" style="color: var(--brand);">Preisrechner</a>, Stand Dezember 2026; verbindlich ist das individuelle Angebot.</p>
+
+    </div>
+  </section>
+
+  <!-- ── FAKTEN: SCHNITTSTELLEN & ABGRENZUNG ────────────────── -->
+  <section id="abgrenzung" style="width: 100%; background: var(--band-brand); border-bottom: 1px solid #dcf0ff; padding: clamp(52px, 6.5vw, 88px) clamp(20px, 4vw, 32px);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 720px; margin: 0 auto; text-align: center;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #dcf0ff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand);"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 1 1 0 10h-2"></path><line x1="8" x2="16" y1="12" y2="12"></line></svg>Schnittstellen</span>
+        <h2 style="font-size: clamp(30px, 4.4vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; color: var(--fg); text-wrap: balance;">Was verfügbar ist. Was geplant ist.</h2>
+        <p style="font-size: 18px; line-height: 1.6; color: var(--muted); text-wrap: pretty;">Der Business Hub ersetzt kein ERP-System, sondern arbeitet damit zusammen. Stammdaten werden synchronisiert statt doppelt gepflegt.</p>
+      </div>
+
+      <div class="fk-wrap">
+        <table class="fk-table fk-3">
+          <caption>Status der Schnittstellen und Funktionen</caption>
+          <thead><tr><th scope="col">Schnittstelle / Funktion</th><th scope="col">Status</th><th scope="col">Details</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">mesonic WinLine (ERP)</th><td><span class="fk-status fk-ok">Verfügbar</span></td><td>Firmen, Kontakte, Abrechnung und Projekte laufen synchron. CTK ist zertifizierter mesonic-Partner.</td></tr>
+            <tr><th scope="row">DATEV Lohn &amp; Gehalt</th><td><span class="fk-status fk-plan">In Planung</span></td><td>Übergabe der erfassten Arbeitszeiten an die Lohnabrechnung ist als Schnittstelle angedacht, aber noch nicht verfügbar.</td></tr>
+            <tr><th scope="row">Weitere ERP-Systeme</th><td><span class="fk-status fk-req">Auf Anfrage</span></td><td>Die Schnittstellenarchitektur ist nicht auf einen Hersteller festgelegt; die Anbindung wird im Projekt geprüft.</td></tr>
+            <tr><th scope="row">Unternehmenskommunikation</th><td><span class="fk-status fk-plan">Geplant</span></td><td>Modul für Unternehmensnews und Mitteilungen; noch nicht verfügbar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FAKTEN: HERSTELLER ─────────────────────────────────── -->
+  <section id="hersteller" style="width: 100%; background: #ffffff; border-bottom: 1px solid var(--border); padding: clamp(52px, 6.5vw, 88px) clamp(20px, 4vw, 32px);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 720px; margin: 0 auto; text-align: center;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--band-brand); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand);"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg>Hersteller</span>
+        <h2 style="font-size: clamp(30px, 4.4vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; color: var(--fg); text-wrap: balance;">Wer steht hinter dem Business Hub?</h2>
+        <p style="font-size: 18px; line-height: 1.6; color: var(--muted); text-wrap: pretty;">Die CTK GmbH ist ein IT-Dienstleister aus Greding in Mittelfranken – zentral zwischen Nürnberg und München an der A9. Der Business Hub ist ihre eigene Software.</p>
+      </div>
+
+      <div class="fk-wrap">
+        <table class="fk-table">
+          <caption>Unternehmensdaten der CTK GmbH</caption>
+          <tbody>
+            <tr><th scope="row">Firma</th><td>CTK Gesellschaft für Computertechnologie mbH (CTK GmbH), Teil der CTK Group</td></tr>
+            <tr><th scope="row">Sitz</th><td>An der Gredl 3, 91171 Greding, Deutschland</td></tr>
+            <tr><th scope="row">Gegründet</th><td>8. März 1993 von Roland Wolfrum und Norbert Meier; seit 1997 GmbH</td></tr>
+            <tr><th scope="row">Kunden</th><td>Mehr als 300 Unternehmen in Deutschland, der Schweiz und Österreich</td></tr>
+            <tr><th scope="row">Zertifizierungen</th><td>ISO 27001 (Informationssicherheit, geprüft durch den TÜV Süd); seit 2005 ERP-Kompetenz zertifiziert durch die Europäische Vereinigung für ERP und CRM Zertifizierungen (EVZ)</td></tr>
+            <tr><th scope="row">Partnerschaften</th><td>Seit 1999 Vertriebs- und Implementierungspartner von mesonic; Premium-Partner u. a. von Fujitsu, Microsoft und Sophos</td></tr>
+            <tr><th scope="row">Leistungen</th><td>IT-Infrastruktur und IT-Security, Business-Software (mesonic ERP, ELOoffice, Business Hub), individuelle Software-Entwicklung, Gebäude- und Sicherheitstechnik</td></tr>
+            <tr><th scope="row">Website</th><td><a href="https://ctk.gmbh" style="color: var(--brand);">ctk.gmbh</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── FAKTEN: HÄUFIGE FRAGEN ─────────────────────────────── -->
+  <section id="haeufige-fragen" style="width: 100%; background: var(--band-brand); border-bottom: 1px solid #dcf0ff; padding: clamp(52px, 6.5vw, 88px) clamp(20px, 4vw, 32px);">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px;">
+
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 720px; margin: 0 auto; text-align: center;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: #dcf0ff; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand);"><svg class="lu" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>Häufige Fragen</span>
+        <h2 style="font-size: clamp(30px, 4.4vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; color: var(--fg); text-wrap: balance;">Kurze Fragen. Klare Antworten.</h2>
+      </div>
+
+      <div class="fk-faq">
+        <article>
+          <h3>Was ist der CTK Business Hub?</h3>
+          <p>Eine modulare, webbasierte Unternehmenssoftware der CTK GmbH, die Zeiterfassung, Ticketing, Aufgaben, Projekte, Inventar, Wartungen und Abrechnung in einer Anwendung mit gemeinsamer Datenbasis zusammenführt.</p>
+        </article>
+        <article>
+          <h3>Was kostet der CTK Business Hub?</h3>
+          <p>Die Grundlizenz inklusive Ticketing kostet je User und Monat 20,00 € (1–4 User), 18,00 € (5–9), 16,00 € (10–24) oder 15,00 € (ab 25 User). Zusatzmodule kosten zwischen 5,00 € und 20,00 € pauschal pro Monat und Unternehmen.</p>
+        </article>
+        <article>
+          <h3>Kann ich nur die Zeiterfassung nutzen?</h3>
+          <p>Ja. Die Zeiterfassung ist ohne Grundlizenz und ohne weitere Module buchbar und kostet 2,50 € je Zeiterfassungsuser und Monat. Enthalten sind Kommen-/Gehen-Buchungen, Arbeitszeitkonto, Urlaubsanträge und Krankmeldungen.</p>
+        </article>
+        <article>
+          <h3>Wo werden die Daten gespeichert?</h3>
+          <p>Der Business Hub wird in Deutschland gehostet und DSGVO-konform betrieben. Der Hersteller CTK ist nach ISO 27001 zertifiziert.</p>
+        </article>
+        <article>
+          <h3>Mit welchem ERP-System arbeitet der Business Hub zusammen?</h3>
+          <p>Verfügbar ist die Schnittstelle zu mesonic WinLine: Firmen, Kontakte, Abrechnung und Projekte werden synchronisiert. Weitere ERP-Systeme werden auf Anfrage im Projekt geprüft. Eine DATEV-Schnittstelle für Lohn und Gehalt ist in Planung.</p>
+        </article>
+        <article>
+          <h3>Können Kunden ihre Tickets selbst einsehen?</h3>
+          <p>Ja, über das Modul Kundenportal (5,00 € pro Monat und Unternehmen). Externe Nutzer sehen den Stand ihrer Tickets, kommunizieren am Ticket und sehen Serviceverträge und Geräte ein. Sie benötigen keine eigene Lizenz.</p>
+        </article>
+        <article>
+          <h3>Auf welchen Geräten läuft der Business Hub?</h3>
+          <p>Im Webbrowser am Computer, als mobile App und über Buchungsterminals für die Zeiterfassung. Alle Zugänge arbeiten mit denselben Daten.</p>
+        </article>
+        <article>
+          <h3>Lässt sich der Business Hub anpassen?</h3>
+          <p>Ja. CTK hat eine eigene Entwicklungsabteilung; individuelle Anpassungen und Spezialschnittstellen werden im Projekt geprüft und umgesetzt.</p>
+        </article>
+        <article>
+          <h3>Muss ich für jedes Modul eine eigene Benutzerlizenz kaufen?</h3>
+          <p>Nein. Eine Benutzerlizenz gibt Zugriff auf alle gebuchten Module. To-do und Adressen sind lizenzfrei.</p>
+        </article>
+        <article>
+          <h3>Wie kann ich den Business Hub testen?</h3>
+          <p>Über eine unverbindliche Live-Demo. Termine lassen sich online buchen; Ansprechpartner ist David Werner (Vertrieb Business Software, david.werner@ctk-gmbh.de, +49 8463 6423-0).</p>
+        </article>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── STRUKTURIERTE DATEN (schema.org) ───────────────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ctkhub.de/#ctk",
+        "name": "CTK GmbH",
+        "legalName": "CTK Gesellschaft für Computertechnologie mbH",
+        "url": "https://ctk.gmbh",
+        "foundingDate": "1993-03-08",
+        "founder": [{ "@type": "Person", "name": "Roland Wolfrum" }, { "@type": "Person", "name": "Norbert Meier" }],
+        "address": { "@type": "PostalAddress", "streetAddress": "An der Gredl 3", "postalCode": "91171", "addressLocality": "Greding", "addressRegion": "Bayern", "addressCountry": "DE" },
+        "telephone": "+49 8463 6423-0",
+        "parentOrganization": { "@type": "Organization", "name": "CTK Group" },
+        "hasCredential": [{ "@type": "EducationalOccupationalCredential", "name": "ISO 27001", "recognizedBy": { "@type": "Organization", "name": "TÜV Süd" } }]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ctkhub.de/#business-hub",
+        "url": "https://ctkhub.de/",
+        "name": "CTK Business Hub",
+        "alternateName": "Business Hub",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Zeiterfassung, Ticketsystem, Projekt- und Inventarverwaltung",
+        "operatingSystem": "Webbrowser, mobile App",
+        "inLanguage": "de",
+        "description": "Modulare, webbasierte Unternehmenssoftware für Zeiterfassung, Ticketing, Aufgaben, Projekte, Inventar, Wartungen und Abrechnung in einer Anwendung. In Deutschland gehostet, DSGVO-konform.",
+        "featureList": ["Zeiterfassung mit Arbeitszeitkonto, Urlaub und Krankmeldung", "Ticketing mit Verlauf, Status und Tätigkeitsbuchung", "Kundenportal für externe Nutzer", "Inventar mit Seriennummern und Gerätestatus", "Wartungen und Serviceverträge", "Besprechungsprotokolle", "Abrechnung mit Übergabe an das ERP", "To-do und Adressverwaltung", "Schnittstelle zu mesonic WinLine"],
+        "publisher": { "@id": "https://ctkhub.de/#ctk" },
+        "offers": [
+          { "@type": "Offer", "name": "Business Hub Grundlizenz (1–4 User)", "price": "20.00", "priceCurrency": "EUR", "url": "https://ctkhub.de/preise/", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "20.00", "priceCurrency": "EUR", "unitText": "User pro Monat" } },
+          { "@type": "Offer", "name": "Business Hub Grundlizenz (5–9 User)", "price": "18.00", "priceCurrency": "EUR", "url": "https://ctkhub.de/preise/", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "18.00", "priceCurrency": "EUR", "unitText": "User pro Monat" } },
+          { "@type": "Offer", "name": "Business Hub Grundlizenz (10–24 User)", "price": "16.00", "priceCurrency": "EUR", "url": "https://ctkhub.de/preise/", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "16.00", "priceCurrency": "EUR", "unitText": "User pro Monat" } },
+          { "@type": "Offer", "name": "Business Hub Grundlizenz (ab 25 User)", "price": "15.00", "priceCurrency": "EUR", "url": "https://ctkhub.de/preise/", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "15.00", "priceCurrency": "EUR", "unitText": "User pro Monat" } },
+          { "@type": "Offer", "name": "Nur Zeiterfassung", "price": "2.50", "priceCurrency": "EUR", "url": "https://ctkhub.de/preise/", "priceSpecification": { "@type": "UnitPriceSpecification", "price": "2.50", "priceCurrency": "EUR", "unitText": "Zeiterfassungsuser pro Monat" } }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ctkhub.de/fakten/#faq",
+        "url": "https://ctkhub.de/fakten/",
+        "about": { "@id": "https://ctkhub.de/#business-hub" },
+        "mainEntity": [
+          { "@type": "Question", "name": "Was ist der CTK Business Hub?", "acceptedAnswer": { "@type": "Answer", "text": "Eine modulare, webbasierte Unternehmenssoftware der CTK GmbH, die Zeiterfassung, Ticketing, Aufgaben, Projekte, Inventar, Wartungen und Abrechnung in einer Anwendung mit gemeinsamer Datenbasis zusammenführt." } },
+          { "@type": "Question", "name": "Was kostet der CTK Business Hub?", "acceptedAnswer": { "@type": "Answer", "text": "Die Grundlizenz inklusive Ticketing kostet je User und Monat 20,00 € (1–4 User), 18,00 € (5–9), 16,00 € (10–24) oder 15,00 € (ab 25 User). Zusatzmodule kosten zwischen 5,00 € und 20,00 € pauschal pro Monat und Unternehmen." } },
+          { "@type": "Question", "name": "Kann ich nur die Zeiterfassung nutzen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Die Zeiterfassung ist ohne Grundlizenz und ohne weitere Module buchbar und kostet 2,50 € je Zeiterfassungsuser und Monat." } },
+          { "@type": "Question", "name": "Wo werden die Daten gespeichert?", "acceptedAnswer": { "@type": "Answer", "text": "Der Business Hub wird in Deutschland gehostet und DSGVO-konform betrieben. Der Hersteller CTK ist nach ISO 27001 zertifiziert." } },
+          { "@type": "Question", "name": "Mit welchem ERP-System arbeitet der Business Hub zusammen?", "acceptedAnswer": { "@type": "Answer", "text": "Verfügbar ist die Schnittstelle zu mesonic WinLine. Weitere ERP-Systeme werden auf Anfrage geprüft. Eine DATEV-Schnittstelle für Lohn und Gehalt ist in Planung." } },
+          { "@type": "Question", "name": "Können Kunden ihre Tickets selbst einsehen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja, über das Modul Kundenportal (5,00 € pro Monat und Unternehmen). Externe Nutzer benötigen keine eigene Lizenz." } },
+          { "@type": "Question", "name": "Auf welchen Geräten läuft der Business Hub?", "acceptedAnswer": { "@type": "Answer", "text": "Im Webbrowser, als mobile App und über Buchungsterminals für die Zeiterfassung. Alle Zugänge arbeiten mit denselben Daten." } },
+          { "@type": "Question", "name": "Lässt sich der Business Hub anpassen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. CTK hat eine eigene Entwicklungsabteilung; individuelle Anpassungen und Spezialschnittstellen werden im Projekt umgesetzt." } },
+          { "@type": "Question", "name": "Muss ich für jedes Modul eine eigene Benutzerlizenz kaufen?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Eine Benutzerlizenz gibt Zugriff auf alle gebuchten Module. To-do und Adressen sind lizenzfrei." } },
+          { "@type": "Question", "name": "Wie kann ich den Business Hub testen?", "acceptedAnswer": { "@type": "Answer", "text": "Über eine unverbindliche Live-Demo, online buchbar. Ansprechpartner ist David Werner, Vertrieb Business Software, david.werner@ctk-gmbh.de." } }
+        ]
+      }
+    ]
+  }
+  </script>

@@ -6,10 +6,11 @@ import { navDropdown, navMobil, modulKarten } from './module';
 interface Meta {
   title: string;
   description: string;
-  canonical?: string;
+  // Pfad der Seite, z. B. "/preise/" – daraus werden canonical und og:url.
+  pfad: string;
 }
 
-const SITE = 'https://ctkhub.de';
+const URL_BASIS = 'https://ctkhub.de';
 
 // Schmale Leiste über dem Header: Wechsel zwischen Business Hub und der
 // Zeiterfassungs-Landingpage (auf allen Seiten gleich, aktiver Bereich markiert).
@@ -99,10 +100,9 @@ function kopf(landingpage: string, meta: Meta): string {
     .replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
     .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${meta.description}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${meta.title}">`)
-    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${meta.description}">`);
-  if (meta.canonical) {
-    head = head.replace('<meta property="og:type"', `<link rel="canonical" href="${SITE}${meta.canonical}">\n<meta property="og:type"`);
-  }
+    .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${meta.description}">`)
+    .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${URL_BASIS}${meta.pfad}">`)
+    .replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${URL_BASIS}${meta.pfad}">`);
   return head;
 }
 
