@@ -1,5 +1,5 @@
-# Suchmaschinen und KI-Assistenten sind ausdrücklich willkommen.
-# Kompakte Fakten für Sprachmodelle: /llms.txt und /fakten/
+# Suchmaschinen und KI-Assistenten sind ausdruecklich willkommen.
+# Kompakte Fakten fuer Sprachmodelle: /llms.txt und /fakten/
 
 User-agent: *
 Allow: /
