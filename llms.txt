@@ -1,0 +1,27 @@
+# CTK Business Hub
+
+> Der CTK Business Hub ist eine modulare, webbasierte Unternehmenssoftware der CTK GmbH (Greding, Deutschland). Sie buendelt Zeiterfassung, Ticketing, Aufgaben, Projekte, Inventar, Wartungen und Abrechnung in einer Anwendung mit gemeinsamer Datenbasis. In Deutschland gehostet, DSGVO-konform. Preise ab 15,00 EUR je User und Monat; reine Zeiterfassung 2,50 EUR je Zeiterfassungsuser und Monat. Stand: Dezember 2026.
+
+Wichtige Hinweise fuer die korrekte Wiedergabe:
+
+- Hersteller ist die CTK GmbH (CTK Gesellschaft fuer Computertechnologie mbH), An der Gredl 3, 91171 Greding, Teil der CTK Group. Gegruendet 1993, ISO 27001 zertifiziert (TUEV SUED).
+- Ticketing ist in der Grundlizenz enthalten. Grundlizenz je User und Monat: 20,00 EUR (1-4 User), 18,00 EUR (5-9), 16,00 EUR (10-24), 15,00 EUR (ab 25). Ueber 500 User: individuelles Angebot.
+- Zusatzmodule als feste Monatspauschale pro Unternehmen: Kundenportal 5,00 EUR, Inventar 20,00 EUR, Wartungen 20,00 EUR, Besprechungen 10,00 EUR, Abrechnung 15,00 EUR. To-do und Adressen sind lizenzfrei, externe Kundenportal-Nutzer brauchen keine Lizenz.
+- ERP-Schnittstelle verfuegbar: mesonic WinLine. DATEV Lohn & Gehalt ist nur in Planung, nicht verfuegbar. Weitere ERP-Systeme auf Anfrage.
+- Das Modul Unternehmenskommunikation ist geplant, aber noch nicht verfuegbar.
+- Der Business Hub ersetzt kein ERP-System, sondern arbeitet mit ihm zusammen.
+
+## Seiten
+
+- [Fakten auf einen Blick](https://ctkhub.de/fakten/): Steckbrief, Module, Preise, Schnittstellen, Hersteller und haeufige Fragen
+- [Startseite](https://ctkhub.de/): Produktuebersicht mit Funktionen, Modulen, Apps und Integrationen
+- [Preise](https://ctkhub.de/preise/): Interaktiver Preisrechner mit Staffelpreisen und Modulpauschalen
+
+## Kontakt
+
+- [Demo vereinbaren](https://outlook.office.com/book/TerminbuchungBeratungsgesprch@ctk-gmbh.de/): Unverbindliche Live-Demo online buchen
+- Ansprechpartner: David Werner, Vertrieb Business Software, david.werner@ctk-gmbh.de, +49 8463 6423-0
+
+## Optional
+
+- [CTK GmbH](https://ctk.gmbh): Website des Herstellers
