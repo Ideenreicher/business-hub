@@ -1,8 +1,9 @@
 ---
-// Startseite: die fertige CTK-Business-Hub-Landingpage, unveraendert ausgeliefert.
-// Quelle: src/landingpage/index.html (erzeugt per build.py im Landingpage-Projekt),
+// Startseite: die CTK-Business-Hub-Landingpage (src/landingpage/index.html).
+// Header-Dropdown und Modulkarten kommen aus src/landingpage/module.ts,
 // Bilder liegen unter public/assets/.
 import landingpage from '../landingpage/index.html?raw';
+import { mitModulen } from '../landingpage/seite';
 ---
 
-<Fragment set:html={landingpage} />
+<Fragment set:html={mitModulen(landingpage)} />

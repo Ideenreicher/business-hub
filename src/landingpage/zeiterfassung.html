@@ -1,0 +1,786 @@
+<!-- Landingpage Zeiterfassung: eigenständiges Produkt, abgestimmt auf
+     Interessenten, die nur eine Zeiterfassung suchen (z. B. aus Google Ads).
+     Eigener Look (Navy + Grün), reduzierte Kopfzeile ohne Hauptnavigation.
+     Der Funktionsblock (animierte Screens) wird aus bloecke/arbeitszeit.html
+     am Platzhalter eingesetzt. Rechtliche Angaben: Stand Dezember 2026. -->
+<style>
+  .lp {
+    --lp-navy: #062a45; --lp-navy-2: #0b3d63; --lp-green: #96c11f; --lp-green-dark: #476501;
+    --lp-mint: #f4fae4; --lp-mint-line: #d6eca1; --lp-ink: #10212e;
+    width: 100%; color: var(--lp-ink);
+  }
+  .lp-wrap { max-width: 1200px; margin: 0 auto; }
+  .lp-sec { width: 100%; padding: clamp(56px, 7vw, 96px) clamp(20px, 4vw, 32px); background: #ffffff; }
+  .lp-mintbg { background: var(--lp-mint); border-top: 1px solid var(--lp-mint-line); border-bottom: 1px solid var(--lp-mint-line); }
+  .lp-head { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 760px; margin: 0 auto; text-align: center; }
+  .lp-head h2, .lp-h2 { font-size: clamp(30px, 4.2vw, 44px); font-weight: 700; line-height: 1.1; letter-spacing: -0.028em; color: var(--lp-ink); text-wrap: balance; }
+  .lp-head p, .lp-p { font-size: 18px; line-height: 1.62; color: var(--muted); text-wrap: pretty; }
+  .lp-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--lp-mint); border: 1px solid var(--lp-mint-line); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lp-green-dark); }
+  .lp-btn { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 12px 0 26px; border-radius: 12px; font-size: 16px; font-weight: 700; }
+  .lp-btn-green { background: var(--lp-green); color: #062a45; }
+  .lp-btn-green:hover { background: #a9d22e; color: #062a45; box-shadow: 0 14px 26px -12px rgba(150,193,31,0.6); }
+  .lp-glow { animation-name: glowPulseG; }
+  @keyframes glowPulseG { 0% { box-shadow: 0 0 0 0 rgba(150,193,31,0.55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(150,193,31,0); } }
+  .lp-btn-navy { background: var(--lp-navy); color: #ffffff; }
+  .lp-btn-navy:hover { background: var(--lp-navy-2); color: #ffffff; box-shadow: 0 14px 26px -12px rgba(6,42,69,0.5); }
+  .lp-btn-line { padding: 0 26px; border: 1px solid rgba(255,255,255,0.3); color: #ffffff; }
+  .lp-btn-line:hover { background: rgba(255,255,255,0.08); color: #ffffff; }
+  .lp-chip { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: rgba(0,0,0,0.1); }
+  .lp-btn-navy .lp-chip { background: rgba(255,255,255,0.16); }
+
+  /* Kopfzeile */
+  .lp-header { position: sticky; top: 0; z-index: 20; width: 100%; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .lp-header-in { max-width: 1200px; margin: 0 auto; min-height: 72px; padding: 10px clamp(16px, 3vw, 32px); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .lp-brand { display: flex; align-items: center; gap: 14px; color: var(--lp-ink); }
+  .lp-brand img { display: block; height: 40px; width: auto; }
+  .lp-brand-tag { padding-left: 14px; border-left: 1px solid var(--border); font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--lp-navy); white-space: nowrap; }
+  .lp-header-r { display: flex; align-items: center; gap: 8px; }
+  .lp-hlink { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; font-size: 14px; color: #333333; }
+  .lp-hlink:hover { background: var(--lp-mint); color: var(--lp-green-dark); }
+  .lp-hcta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px; background: var(--lp-navy); color: #ffffff; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .lp-hcta:hover { background: var(--lp-navy-2); color: #ffffff; }
+  @media (max-width: 760px) { .lp-hlink { display: none; } .lp-brand img { height: 34px; } }
+  @media (max-width: 440px) { .lp-brand-tag { display: none; } }
+
+  /* Hero */
+  .lp-hero { position: relative; overflow: hidden; width: 100%; padding: clamp(48px, 6.5vw, 88px) clamp(20px, 4vw, 32px) clamp(64px, 8vw, 104px); color: #ffffff;
+    background: radial-gradient(900px 480px at 85% 15%, rgba(150,193,31,0.2), rgba(150,193,31,0) 65%), radial-gradient(700px 500px at 0% 100%, rgba(0,108,181,0.35), rgba(0,108,181,0) 70%), linear-gradient(160deg, #062a45 0%, #0a3556 55%, #062a45 100%); }
+  .lp-hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px); background-size: 22px 22px; mask-image: linear-gradient(180deg, #000 0%, transparent 85%); pointer-events: none; }
+  .lp-hero-grid { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: clamp(48px, 5vw, 72px); align-items: center; }
+  .lp-hero-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+  .lp-hero-badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 999px; background: rgba(150,193,31,0.14); border: 1px solid rgba(150,193,31,0.4); font-size: 13px; font-weight: 700; color: #d9f08f; }
+  .lp-hero-badge > span { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 999px; background: var(--lp-green); color: #062a45; }
+  .lp-hero h1 { font-size: clamp(38px, 5.6vw, 62px); font-weight: 700; line-height: 1.06; letter-spacing: -0.035em; text-wrap: balance; }
+  .lp-hero h1 span { color: var(--lp-green); }
+  .lp-hero-lead { font-size: clamp(17px, 1.35vw, 19px); line-height: 1.65; color: rgba(255,255,255,0.84); max-width: 560px; text-wrap: pretty; }
+  .lp-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .lp-hero-price { margin-top: -8px; font-size: 14.5px; color: rgba(255,255,255,0.78); }
+  .lp-hero-price strong { font-size: 17px; color: #ffffff; }
+  .lp-trust { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 6px; }
+  .lp-trust li { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.9); }
+  .lp-trust .lu { color: var(--lp-green); flex-shrink: 0; }
+  .lp-hero-vis { position: relative; padding: 40px 0 30px 34px; }
+  .lp-frame { position: relative; z-index: 1; border-radius: 16px; overflow: hidden; background: #ffffff; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.18); }
+  .lp-frame-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #e6e6e6; }
+  .lp-frame-bar .d { display: inline-flex; gap: 7px; } .lp-frame-bar .d span { width: 11px; height: 11px; border-radius: 999px; background: #ff5f57; }
+  .lp-frame-bar .d span:nth-child(2) { background: #febc2e; } .lp-frame-bar .d span:nth-child(3) { background: #28c840; }
+  .lp-frame-bar .u { flex: 1; text-align: center; padding: 5px 14px; border-radius: 999px; background: #f0f0ef; font-size: 12.5px; color: #5d5d5d; }
+  .lp-frame img { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 980; object-fit: cover; object-position: top left; }
+  .lp-seal-hero { position: absolute; z-index: 3; left: -6px; top: -4px; width: clamp(120px, 13vw, 158px); height: auto; filter: drop-shadow(0 16px 26px rgba(0,0,0,0.4)); }
+  .lp-float { position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 14px; background: #ffffff; color: var(--lp-ink); box-shadow: 0 18px 36px -14px rgba(0,0,0,0.45); white-space: nowrap; }
+  .lp-float-i { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: var(--lp-mint); color: var(--lp-green-dark); }
+  .lp-float b { display: block; font-size: 14px; } .lp-float small { display: block; font-size: 13px; color: var(--muted); }
+  .lp-float-1 { right: -10px; top: 6px; } .lp-float-2 { right: 8%; bottom: 0; }
+  @media (max-width: 860px) { .lp-float { display: none; } .lp-hero-vis { padding: 24px 0 0 18px; } }
+
+  /* Pflicht */
+  .lp-duty { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: clamp(32px, 4vw, 56px); align-items: start; }
+  .lp-duty-l { display: flex; flex-direction: column; gap: 22px; }
+  .lp-time { position: relative; list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-direction: column; gap: 26px; }
+  .lp-time li { position: relative; display: flex; flex-direction: column; gap: 5px; padding-left: 46px; }
+  .lp-time li:not(:last-child)::before { content: ""; position: absolute; left: 11px; top: 12px; width: 2px; height: calc(100% + 26px); border-radius: 2px; background: var(--lp-green); }
+  .lp-time-dot { position: absolute; left: 0; top: -2px; z-index: 1; width: 24px; height: 24px; border-radius: 999px; background: var(--lp-green); box-shadow: 0 0 0 5px var(--lp-mint); }
+  .lp-time li.is-plan .lp-time-dot { background: #ffffff; border: 5px solid var(--lp-green); }
+  .lp-time li.is-plan .lp-time-dot::after { content: ""; position: absolute; box-sizing: border-box; border-radius: 999px; left: 50%; top: 50%; margin: -12px 0 0 -12px; width: 24px; height: 24px; background: transparent; border: 2px solid var(--lp-green); animation: lpPulse 2.4s ease-out infinite; }
+  @keyframes lpPulse { from { transform: scale(1); opacity: 0.9; } to { transform: scale(1.9); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .lp-time li.is-plan .lp-time-dot::after { animation: none; opacity: 0; } }
+  .lp-time-k { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lp-green-dark); line-height: 20px; }
+  .lp-time-h { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; color: var(--lp-ink); }
+  .lp-time p { font-size: 15px; line-height: 1.62; color: var(--muted); }
+  .lp-duty-card { position: relative; display: flex; flex-direction: column; gap: 20px; padding: clamp(28px, 4vw, 40px); padding-top: clamp(70px, 8vw, 84px); margin-top: 60px; border-radius: 24px; background: #ffffff; border: 1px solid var(--lp-mint-line); box-shadow: 0 30px 60px -36px rgba(6,42,69,0.35); }
+  .lp-duty-card .lp-seal-card { position: absolute; top: -62px; left: 50%; transform: translateX(-50%); width: 128px; height: auto; filter: drop-shadow(0 14px 22px rgba(6,42,69,0.28)); }
+  .lp-duty-card h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.015em; text-align: center; color: var(--lp-ink); }
+  .lp-checks { display: flex; flex-direction: column; gap: 14px; }
+  .lp-checks li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+  .lp-checks .ok { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 999px; background: var(--lp-green); color: #062a45; }
+  .lp-checks b { display: block; font-size: 15.5px; color: var(--lp-ink); }
+  .lp-checks span.t { display: block; font-size: 14px; line-height: 1.55; color: var(--muted); }
+  .lp-note { font-size: 12.5px; line-height: 1.5; color: #6b6b6b; }
+
+  /* Funktionen */
+  .lp .acc-block { --acc: #4f7d00 !important; --acc-soft: #f4fae4 !important; --acc-line: #d6eca1 !important;
+    --acc-grad: linear-gradient(158deg, #eaf6c9 0%, #a6cf45 42%, #0b3d63 100%) !important; }
+  .lp .acc-block .btn-primary { background: var(--lp-navy) !important; }
+  .lp-stack { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 60px); }
+  .lp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .lp-tile { display: flex; gap: 14px; align-items: flex-start; padding: 20px; border-radius: 16px; background: #ffffff; border: 1px solid var(--border); }
+  .lp-tile-i { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; background: var(--lp-mint); color: var(--lp-green-dark); flex-shrink: 0; }
+  .lp-tile b { display: block; font-size: 15.5px; margin-bottom: 3px; color: var(--lp-ink); }
+  .lp-tile span.t { display: block; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+  /* Geräte: drei Buchungswege laufen nacheinander ins Arbeitszeitkonto (9-s-Takt) */
+  .lp-dev { position: relative; overflow: hidden; color: #ffffff;
+    background: radial-gradient(800px 420px at 50% 100%, rgba(150,193,31,0.16), rgba(150,193,31,0) 70%), linear-gradient(160deg, #062a45 0%, #0b3d63 100%); }
+  .lp-dev::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px); background-size: 22px 22px; pointer-events: none; }
+  .lp-dev > * { position: relative; }
+  .lp-dev .lp-head h2 { color: #ffffff; } .lp-dev .lp-head p { color: rgba(255,255,255,0.82); }
+  .lp-dev .lp-pill { background: rgba(150,193,31,0.14); border-color: rgba(150,193,31,0.4); color: #d9f08f; }
+  .dv { display: flex; flex-direction: column; align-items: center; }
+  .dv-devs { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .dv-card { display: flex; flex-direction: column; gap: 18px; padding: 18px 18px 22px; border-radius: 22px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); transition: transform 0.18s ease; }
+  .dv-card:hover { transform: translateY(-3px); }
+  .dv-screen { position: relative; height: 190px; border-radius: 16px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(260px 160px at 50% 40%, rgba(150,193,31,0.18), rgba(150,193,31,0) 70%), rgba(4,25,42,0.6); border: 1px solid rgba(255,255,255,0.08); }
+  .dv-txt { display: flex; gap: 14px; align-items: flex-start; padding: 0 4px; }
+  .dv-i { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 13px; background: var(--lp-green); color: #062a45; flex-shrink: 0; }
+  .dv-txt h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 4px; }
+  .dv-txt p { font-size: 14.5px; line-height: 1.6; color: rgba(255,255,255,0.8); }
+
+  /* Terminal */
+  .dv-term-face { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 72%; padding: 18px 14px 16px; border-radius: 14px; background: #0f2235; border: 2px solid #23415d; box-shadow: inset 0 0 24px rgba(150,193,31,0.08); }
+  .dv-term-time { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums; }
+  .dv-term-date { font-size: 11px; color: rgba(255,255,255,0.6); }
+  .dv-term-btns { display: flex; gap: 8px; margin-top: 6px; }
+  .dv-term-btns span { padding: 6px 14px; border-radius: 8px; background: #23415d; font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.8); }
+  .dv-term-btns .dv-press { background: var(--lp-green); color: #062a45; }
+  /* Browser */
+  .dv-brow { align-items: stretch; justify-content: stretch; padding: 16px; }
+  .dv-brow > .dv-brow-bar, .dv-brow > .dv-brow-body { }
+  .dv-brow { flex-direction: column; }
+  .dv-brow-bar { display: flex; align-items: center; gap: 5px; padding: 8px 10px; border-radius: 10px 10px 0 0; background: #ffffff; border-bottom: 1px solid #e6e6e6; }
+  .dv-brow-bar span { width: 7px; height: 7px; border-radius: 999px; background: #dfdfdf; }
+  .dv-brow-bar i { flex: 1; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #f0f0ef; font-size: 10px; font-style: normal; color: #7c7c7c; text-align: center; }
+  .dv-brow-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; padding: 12px 16px; border-radius: 0 0 10px 10px; background: #f4f6f9; color: var(--lp-ink); }
+  .dv-brow-hi { font-size: 15px; font-weight: 700; } .dv-brow-sub { font-size: 11.5px; color: var(--muted); }
+  .dv-brow-btn { margin-top: 8px; padding: 7px 14px; border-radius: 8px; background: var(--brand); color: #ffffff; font-size: 12px; font-weight: 700; }
+  /* App */
+  .dv-phone { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 104px; height: 168px; margin-top: 38px; border-radius: 22px; background: #0f2235; border: 3px solid #2b4c6b; }
+  .dv-phone-notch { position: absolute; top: 7px; width: 34px; height: 6px; border-radius: 999px; background: #2b4c6b; }
+  .dv-phone-ring { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 70px; height: 70px; border-radius: 999px; border: 4px solid var(--lp-green); }
+  .dv-phone-ring b { font-size: 15px; color: #ffffff; } .dv-phone-ring small { font-size: 9px; color: rgba(255,255,255,0.6); }
+  .dv-phone-btn { padding: 5px 14px; border-radius: 999px; background: var(--lp-green); color: #062a45; font-size: 11px; font-weight: 700; }
+  /* Bestätigung */
+  .dv-toast { position: absolute; left: 50%; bottom: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 7px; border-radius: 999px; background: #ffffff; color: var(--lp-ink); font-size: 12.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 12px 24px -10px rgba(0,0,0,0.5); opacity: 0; transform: translate(-50%, 10px) scale(0.95); }
+  .dv-app .dv-toast { bottom: auto; top: 10px; }
+  .dv-toast-ok { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 999px; background: var(--lp-green); color: #062a45; }
+
+  /* Linien + Konto */
+  .dv-lines { display: block; width: 66.6%; height: 70px; overflow: visible; }
+  .dv-l { fill: none; stroke: rgba(255,255,255,0.18); stroke-width: 2; stroke-dasharray: 5 7; vector-effect: non-scaling-stroke; animation: dvFlow 1.2s linear infinite; }
+  .dv-konto { width: min(560px, 100%); display: flex; flex-direction: column; gap: 14px; padding: 20px 22px; border-radius: 20px; background: #ffffff; color: var(--lp-ink); box-shadow: 0 30px 60px -28px rgba(0,0,0,0.55); }
+  .dv-konto-head { display: flex; align-items: center; gap: 10px; }
+  .dv-konto-head b { font-size: 15px; flex: 1; }
+  .dv-konto-i { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--lp-mint); color: var(--lp-green-dark); }
+  .dv-live { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: var(--lp-mint); font-size: 11.5px; font-weight: 700; color: var(--lp-green-dark); }
+  .dv-live span { width: 7px; height: 7px; border-radius: 999px; background: #5d9a00; animation: dvBlink 1.6s ease-in-out infinite; }
+  .dv-rows { display: flex; flex-direction: column; gap: 8px; min-height: 140px; }
+  .dv-row { display: grid; grid-template-columns: 52px 1fr auto auto; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #f6f8fa; border: 1px solid #e9edf1; font-size: 13.5px; opacity: 0; }
+  .dv-t { font-weight: 800; font-variant-numeric: tabular-nums; }
+  .dv-n { font-weight: 600; }
+  .dv-via { padding: 2px 9px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 11.5px; font-weight: 700; }
+  .dv-st { padding: 2px 9px; border-radius: 999px; background: #eef7e6; color: #476501; font-size: 11.5px; font-weight: 700; }
+  .dv-konto-foot { font-size: 13px; color: var(--muted); text-align: center; }
+
+  /* Takt: Terminal 0–3 s, Browser 3–6 s, App 6–9 s */
+  .dv-c0 .dv-toast { animation: dvToast0 9s ease infinite; } .dv-c1 .dv-toast { animation: dvToast1 9s ease infinite; } .dv-c2 .dv-toast { animation: dvToast2 9s ease infinite; }
+  .dv-c0 .dv-press { animation: dvPress0 9s ease infinite; } .dv-c1 .dv-press { animation: dvPress1 9s ease infinite; } .dv-c2 .dv-press { animation: dvPress2 9s ease infinite; }
+  .dv-c0 { animation: dvCard0 9s ease infinite; } .dv-c1 { animation: dvCard1 9s ease infinite; } .dv-c2 { animation: dvCard2 9s ease infinite; }
+  .dv-l0 { animation: dvFlow 1.2s linear infinite, dvLine0 9s ease infinite; } .dv-l1 { animation: dvFlow 1.2s linear infinite, dvLine1 9s ease infinite; } .dv-l2 { animation: dvFlow 1.2s linear infinite, dvLine2 9s ease infinite; }
+  .dv-r0 { animation: dvRow0 9s ease infinite; } .dv-r1 { animation: dvRow1 9s ease infinite; } .dv-r2 { animation: dvRow2 9s ease infinite; }
+  @keyframes dvFlow { to { stroke-dashoffset: -24; } }
+  @keyframes dvBlink { 50% { opacity: 0.3; } }
+  @keyframes dvToast0 { 0%, 4% { opacity: 0; transform: translate(-50%, 10px) scale(0.95); } 7%, 28% { opacity: 1; transform: translate(-50%, 0) scale(1); } 32%, 100% { opacity: 0; transform: translate(-50%, 10px) scale(0.95); } }
+  @keyframes dvToast1 { 0%, 37% { opacity: 0; transform: translate(-50%, 10px) scale(0.95); } 40%, 61% { opacity: 1; transform: translate(-50%, 0) scale(1); } 65%, 100% { opacity: 0; transform: translate(-50%, 10px) scale(0.95); } }
+  @keyframes dvToast2 { 0%, 70% { opacity: 0; transform: translate(-50%, 10px) scale(0.95); } 73%, 94% { opacity: 1; transform: translate(-50%, 0) scale(1); } 97%, 100% { opacity: 0; transform: translate(-50%, 10px) scale(0.95); } }
+  @keyframes dvPress0 { 0%, 2%, 6%, 100% { transform: scale(1); } 4% { transform: scale(0.88); } }
+  @keyframes dvPress1 { 0%, 35%, 39%, 100% { transform: scale(1); } 37% { transform: scale(0.88); } }
+  @keyframes dvPress2 { 0%, 68%, 72%, 100% { transform: scale(1); } 70% { transform: scale(0.88); } }
+  @keyframes dvCard0 { 0%, 31%, 100% { border-color: rgba(255,255,255,0.14); } 4%, 28% { border-color: rgba(150,193,31,0.7); } }
+  @keyframes dvCard1 { 0%, 34%, 64%, 100% { border-color: rgba(255,255,255,0.14); } 37%, 61% { border-color: rgba(150,193,31,0.7); } }
+  @keyframes dvCard2 { 0%, 67%, 97%, 100% { border-color: rgba(255,255,255,0.14); } 70%, 94% { border-color: rgba(150,193,31,0.7); } }
+  @keyframes dvLine0 { 0%, 4%, 32%, 100% { stroke: rgba(255,255,255,0.18); } 7%, 28% { stroke: #96c11f; } }
+  @keyframes dvLine1 { 0%, 37%, 65%, 100% { stroke: rgba(255,255,255,0.18); } 40%, 61% { stroke: #96c11f; } }
+  @keyframes dvLine2 { 0%, 70%, 97%, 100% { stroke: rgba(255,255,255,0.18); } 73%, 94% { stroke: #96c11f; } }
+  @keyframes dvRow0 { 0%, 8% { opacity: 0; transform: translateY(8px); } 11% { opacity: 1; transform: none; background: #f4fae4; border-color: #d6eca1; } 25%, 94% { opacity: 1; transform: none; background: #f6f8fa; border-color: #e9edf1; } 98%, 100% { opacity: 0; } }
+  @keyframes dvRow1 { 0%, 41% { opacity: 0; transform: translateY(8px); } 44% { opacity: 1; transform: none; background: #f4fae4; border-color: #d6eca1; } 58%, 94% { opacity: 1; transform: none; background: #f6f8fa; border-color: #e9edf1; } 98%, 100% { opacity: 0; } }
+  @keyframes dvRow2 { 0%, 74% { opacity: 0; transform: translateY(8px); } 77% { opacity: 1; transform: none; background: #f4fae4; border-color: #d6eca1; } 90%, 94% { opacity: 1; transform: none; background: #f6f8fa; border-color: #e9edf1; } 98%, 100% { opacity: 0; } }
+  @media (max-width: 900px) {
+    .dv-devs { grid-template-columns: 1fr; max-width: 460px; margin: 0 auto; }
+    .dv-lines { display: none; }
+    .dv-konto { margin-top: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dv-card, .dv-toast, .dv-press, .dv-l, .dv-row, .dv-live span { animation: none !important; }
+    .dv-row { opacity: 1; }
+  }
+
+  /* Schritte */
+  .lp-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; counter-reset: s; }
+  .lp-step { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 30px 26px 26px; border-radius: 20px; background: #ffffff; border: 1px solid var(--border); }
+  .lp-step::before { counter-increment: s; content: counter(s); display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-bottom: 6px; border-radius: 12px; background: var(--lp-navy); color: var(--lp-green); font-size: 18px; font-weight: 800; }
+  .lp-step h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--lp-ink); }
+  .lp-step p { font-size: 15px; line-height: 1.62; color: var(--muted); }
+
+  /* Preis */
+  .lp-price { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: clamp(32px, 4vw, 56px); align-items: center; }
+  @media (min-width: 901px) { .lp-price-l { order: 2; } }
+  .lp-price-l { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+  .lp-price-card { display: flex; flex-direction: column; gap: 22px; padding: clamp(28px, 4vw, 40px); border-radius: 26px; background: #ffffff; border: 2px solid var(--lp-green); box-shadow: 0 34px 70px -40px rgba(6,42,69,0.45); }
+  .lp-price-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .lp-price-name { font-size: 15px; font-weight: 700; color: var(--lp-green-dark); letter-spacing: 0.02em; }
+  .lp-price-tag { padding: 4px 12px; border-radius: 999px; background: var(--lp-mint); border: 1px solid var(--lp-mint-line); font-size: 12px; font-weight: 700; color: var(--lp-green-dark); }
+  .lp-price-v { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .lp-price-v strong { font-size: clamp(48px, 6vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--lp-ink); }
+  .lp-price-v span { font-size: 15px; line-height: 1.35; color: var(--muted); }
+  .lp-price-ex { padding: 12px 16px; border-radius: 12px; background: var(--surface); font-size: 14px; color: var(--muted); }
+  .lp-price-ex b { color: var(--lp-ink); }
+  .lp-price-list { display: flex; flex-direction: column; gap: 10px; }
+  .lp-price-list li { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--lp-ink); }
+  .lp-price-list .lu { color: var(--lp-green-dark); flex-shrink: 0; }
+  .lp-price-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lp-price-btns .lp-btn { flex: 1 1 200px; justify-content: center; padding: 0 22px; }
+  .lp-ghost { border: 1px solid var(--border); color: var(--lp-navy); background: #ffffff; }
+  .lp-ghost:hover { background: var(--lp-mint); border-color: var(--lp-mint-line); color: var(--lp-navy); }
+
+  /* Business Hub */
+  .lp-hubsec { position: relative; overflow: hidden; background: radial-gradient(700px 360px at 100% 0%, #dcf0ff 0%, rgba(220,240,255,0) 70%), linear-gradient(180deg, #eff8ff 0%, #f8fbff 100%); border-bottom: 1px solid #dcf0ff; }
+  .lp-hub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .lp-hub-l { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .lp-hub-l .lp-pill { background: #ffffff; border-color: #dcf0ff; color: var(--brand); }
+  .lp-hub-l h2 { font-size: clamp(26px, 3.2vw, 34px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--lp-ink); text-wrap: balance; }
+  .lp-hub-l p { font-size: 16px; line-height: 1.62; color: var(--muted); }
+  .lp-hub-mods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .lp-hub-start { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 16px; background: var(--lp-navy); color: #ffffff; font-size: 15px; font-weight: 700; transition: transform 0.18s ease; }
+  .lp-hub-start:hover { color: #ffffff; transform: translateY(-2px); }
+  .lp-hub-start .i { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 11px; background: var(--lp-green); color: #062a45; flex-shrink: 0; }
+  .lp-hub-start small { display: block; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.75); }
+  .lp-hub-start em { margin-left: auto; padding: 4px 10px; border-radius: 999px; background: rgba(150,193,31,0.18); color: #d9f08f; font-size: 11.5px; font-style: normal; white-space: nowrap; }
+  .lp-hub-plus { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); }
+  .lp-hub-plus::before, .lp-hub-plus::after { content: ""; flex: 1; height: 1px; background: #cfe6f8; }
+  .lp-hub-mod { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: #ffffff; border: 1px solid #dcf0ff; font-size: 15px; font-weight: 700; color: var(--lp-ink); transition: border-color 0.18s ease, transform 0.18s ease; }
+  .lp-hub-mod:hover { border-color: #8bc8fa; transform: translateY(-2px); color: var(--lp-ink); }
+  .lp-hub-mod .i { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px; background: var(--brand-soft); color: var(--brand); flex-shrink: 0; }
+  .lp-hub-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 10px; background: var(--brand); color: #ffffff; font-size: 15px; font-weight: 700; }
+  .lp-hub-btn:hover { background: var(--brand-dark); color: #ffffff; }
+  @media (max-width: 860px) { .lp-hub { grid-template-columns: 1fr; } }
+  @media (max-width: 420px) { .lp-hub-mods { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .lp-faq { display: flex; flex-direction: column; gap: 12px; max-width: 860px; margin: 0 auto; width: 100%; }
+  .lp-faq details { border-radius: 16px; background: #ffffff; border: 1px solid var(--border); transition: border-color 0.18s ease; }
+  .lp-faq details[open] { border-color: var(--lp-mint-line); box-shadow: 0 16px 32px -24px rgba(6,42,69,0.3); }
+  .lp-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 16px 22px; list-style: none; cursor: pointer; font-size: 17px; font-weight: 700; color: var(--lp-ink); }
+  .lp-faq summary::-webkit-details-marker { display: none; }
+  .lp-faq summary::after { content: "+"; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: var(--lp-mint); color: var(--lp-green-dark); font-size: 20px; font-weight: 500; flex-shrink: 0; transition: transform 0.2s ease; }
+  .lp-faq details[open] summary::after { transform: rotate(45deg); }
+  .lp-faq .a { padding: 0 22px 20px; font-size: 15.5px; line-height: 1.65; color: var(--muted); }
+
+  /* Abschluss + Footer */
+  .lp-cta { width: 100%; padding: clamp(64px, 8vw, 104px) clamp(20px, 4vw, 32px); color: #ffffff;
+    background: radial-gradient(700px 400px at 90% 0%, rgba(150,193,31,0.22), rgba(150,193,31,0) 65%), linear-gradient(135deg, #062a45 0%, #0b3d63 100%); }
+  .lp-cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: clamp(40px, 6vw, 72px); align-items: center; }
+  .lp-cta-l { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+  .lp-cta h2 { font-size: clamp(32px, 4.4vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
+  .lp-cta p { font-size: 18px; line-height: 1.6; color: rgba(255,255,255,0.86); max-width: 480px; }
+  .lp-contact { display: flex; flex-direction: column; gap: 18px; padding: clamp(26px, 4vw, 36px); border-radius: 20px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); }
+  .lp-contact-p { display: flex; align-items: center; gap: 16px; }
+  .lp-contact-p img { width: 62px; height: 62px; border-radius: 999px; object-fit: cover; border: 2px solid rgba(255,255,255,0.2); }
+  .lp-contact-p b { display: block; font-size: 18px; } .lp-contact-p span { font-size: 14px; color: rgba(255,255,255,0.86); }
+  .lp-contact a, .lp-contact .adr { display: flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; color: #ffffff; }
+  .lp-contact .lu { color: var(--lp-green); flex-shrink: 0; }
+  .lp-contact hr { border: 0; height: 1px; margin: 0; background: rgba(255,255,255,0.14); }
+  .lp-footer { width: 100%; padding: 32px clamp(20px, 4vw, 32px); background: #041d30; color: rgba(255,255,255,0.86); }
+  .lp-footer-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px 32px; }
+  .lp-footer img { display: block; height: 38px; width: auto; }
+  .lp-footer nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 14px; }
+  .lp-footer nav a { display: inline-flex; align-items: center; min-height: 44px; color: rgba(255,255,255,0.86); }
+  .lp-footer nav a:hover { color: #ffffff; }
+  .lp-footer small { width: 100%; font-size: 13px; color: rgba(255,255,255,0.7); }
+
+  @media (prefers-reduced-motion: reduce) { .lp-devc, .lp-hub-mod, .lp-faq summary::after { transition: none; } .lp-devc:hover, .lp-hub-mod:hover { transform: none; } }
+
+  /* ── Kopfzeile: Wechsler, Links mittig ── */
+  .lp-header-in { max-width: calc(1200px + 2 * clamp(20px, 4vw, 32px)) !important; padding: 10px clamp(20px, 4vw, 32px) !important; display: grid !important; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .lp-header-l { display: flex; align-items: center; gap: 16px; min-width: 0; }
+  .lp-nav { display: flex; align-items: center; gap: 4px; }
+  .lp-header-r { justify-content: flex-end; }
+  .lp-switch { display: inline-flex; align-items: center; padding: 3px; border-radius: 999px; background: #f1f4f2; border: 1px solid var(--border); font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .lp-switch a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; color: #5d5d5d; transition: background-color 0.18s ease, color 0.18s ease; }
+  .lp-switch a:hover { color: var(--brand); }
+  .lp-switch a[aria-current="page"] { background: var(--lp-navy); color: #ffffff; }
+  .lp-switch a[aria-current="page"] i { width: 7px; height: 7px; border-radius: 999px; background: var(--lp-green); }
+  @media (max-width: 1080px) { .lp-nav { display: none; } .lp-header-in { grid-template-columns: 1fr auto !important; } }
+  @media (max-width: 420px) { .lp-hcta { padding: 0 14px !important; } .lp-hcta svg { display: none; } .lp-brand img { height: 32px !important; } }
+
+  /* ── Gesetzliche Pflicht: Zeitstrahl quer, Bild mit Nachweis-Chips, bewegter Hintergrund ── */
+  .lp-pf { position: relative; overflow: hidden; }
+  .lp-pf-bg { position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(150,193,31,0.10) 1px, transparent 1px), linear-gradient(90deg, rgba(150,193,31,0.10) 1px, transparent 1px); background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 40%, #000 0%, transparent 75%); animation: pfGrid 30s linear infinite; }
+  .lp-pf-bg span { position: absolute; border-radius: 999px; filter: blur(60px); }
+  .lp-pf-bg span:nth-child(1) { width: 420px; height: 420px; left: -120px; top: 10%; background: rgba(150,193,31,0.28); animation: pfBlob 16s ease-in-out infinite alternate; }
+  .lp-pf-bg span:nth-child(2) { width: 380px; height: 380px; right: -100px; bottom: 5%; background: rgba(150,193,31,0.22); animation: pfBlob 20s ease-in-out infinite alternate-reverse; }
+  .lp-pf-bg span:nth-child(3) { width: 300px; height: 300px; left: 45%; top: 55%; background: rgba(6,42,69,0.08); animation: pfBlob 24s ease-in-out infinite alternate; }
+  @keyframes pfGrid { to { background-position: 44px 44px, 44px 44px; } }
+  @keyframes pfBlob { from { transform: translate(0, 0) scale(1); } to { transform: translate(60px, -40px) scale(1.15); } }
+  .lp-pf-in { position: relative; display: flex; flex-direction: column; gap: clamp(40px, 5vw, 64px); }
+
+  .lp-tl { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .lp-tl::before, .lp-tl::after { content: ""; position: absolute; top: 11px; height: 2px; border-radius: 2px; z-index: 1; }
+  .lp-tl::before { left: 34px; width: calc((100% - 48px) / 3 + 24px); background: var(--lp-green); transform: scaleX(0); transform-origin: left; transition: transform 1.2s cubic-bezier(0.6, 0, 0.2, 1) 0.2s; }
+  .lp-tl::after { left: calc((100% - 48px) / 3 + 58px); width: calc((100% - 48px) / 3 + 24px); background: repeating-linear-gradient(90deg, var(--lp-green) 0 6px, transparent 6px 12px); transform: scaleX(0); transform-origin: left; transition: transform 1s cubic-bezier(0.6, 0, 0.2, 1) 1.2s; }
+  .lp-tl.is-in::before, .lp-tl.is-in::after { transform: scaleX(1); }
+  .lp-tl li { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 44px 22px 22px; border-radius: 18px; background: rgba(255,255,255,0.75); border: 1px solid var(--lp-mint-line); backdrop-filter: blur(4px); opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .lp-tl.is-in li { opacity: 1; transform: none; }
+  .lp-tl.is-in li:nth-child(2) { transition-delay: 0.5s; } .lp-tl.is-in li:nth-child(3) { transition-delay: 1s; }
+  .lp-tl-dot { position: absolute; left: 22px; top: -1px; width: 24px; height: 24px; border-radius: 999px; background: var(--lp-green); box-shadow: 0 0 0 5px var(--lp-mint); }
+  .lp-tl li.is-plan .lp-tl-dot { background: #ffffff; border: 5px solid var(--lp-green); box-sizing: border-box; }
+  .lp-tl li.is-plan .lp-tl-dot::after { content: ""; position: absolute; box-sizing: border-box; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 999px; border: 2px solid var(--lp-green); animation: lpPulse 2.4s ease-out infinite; }
+  .lp-tl-k { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lp-green-dark); }
+  .lp-tl-h { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; color: var(--lp-ink); }
+  .lp-tl p { font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+  .lp-tl { padding-top: 12px; }
+  .lp-tl-dot { top: -12px; z-index: 2; }
+  .lp-pf-split { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
+  .lp-pf-vis { position: relative; padding: 26px 0 30px; }
+  .lp-pf-frame { position: relative; border-radius: 18px; overflow: hidden; background: #ffffff; border: 1px solid var(--lp-mint-line); box-shadow: 0 40px 80px -40px rgba(6,42,69,0.45); }
+  .lp-pf-bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid #ececec; }
+  .lp-pf-bar span { width: 10px; height: 10px; border-radius: 999px; background: #ff5f57; } .lp-pf-bar span:nth-child(2) { background: #febc2e; } .lp-pf-bar span:nth-child(3) { background: #28c840; }
+  .lp-pf-bar i { flex: 1; margin-left: 8px; padding: 3px 12px; border-radius: 999px; background: #f3f4f3; font-size: 11.5px; font-style: normal; color: #7c7c7c; text-align: center; }
+  .lp-pf-frame img { display: block; width: 100%; height: auto; }
+  /* Hinter dem Bild: weicher grüner Schein und langsam auslaufende Ringe */
+  .lp-pf-halo { position: absolute; left: 50%; top: 50%; width: 120%; aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; z-index: 0; }
+  .lp-pf-halo::before { content: ""; position: absolute; inset: 18%; border-radius: 999px; background: radial-gradient(circle, rgba(150,193,31,0.35) 0%, rgba(150,193,31,0) 65%); animation: pfBreath 7s ease-in-out infinite; }
+  .lp-pf-halo span { position: absolute; inset: 22%; border-radius: 999px; border: 1.5px solid rgba(150,193,31,0.45); opacity: 0; animation: pfRing 9s ease-out infinite; }
+  .lp-pf-halo span:nth-child(2) { animation-delay: 3s; } .lp-pf-halo span:nth-child(3) { animation-delay: 6s; }
+  @keyframes pfBreath { 0%, 100% { transform: scale(0.92); opacity: 0.8; } 50% { transform: scale(1.06); opacity: 1; } }
+  @keyframes pfRing { 0% { transform: scale(0.7); opacity: 0; } 15% { opacity: 0.9; } 100% { transform: scale(1.35); opacity: 0; } }
+  .lp-pf-frame { z-index: 1; } .lp-pf-chip { z-index: 2; }
+  @media (max-width: 900px) { .lp-seal-hero { left: 12px !important; top: -34px !important; width: 104px !important; } .lp-pf-c1 { left: 10px !important; } .lp-pf-c2 { right: 10px !important; } .lp-pf-c3 { left: 10px !important; } }
+  .lp-pf-chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 16px 10px 10px; border-radius: 14px; background: #ffffff; border: 1px solid var(--lp-mint-line); box-shadow: 0 16px 30px -14px rgba(6,42,69,0.35); animation: pfChip 6s ease-in-out infinite; }
+  .lp-pf-chip .ok { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 9px; background: var(--lp-green); color: #062a45; }
+  .lp-pf-chip b { display: block; font-size: 14px; color: var(--lp-ink); } .lp-pf-chip small { display: block; font-size: 12.5px; color: var(--muted); }
+  .lp-pf-c1 { left: -18px; top: 0; } .lp-pf-c2 { right: -14px; top: 38%; animation-delay: -2s; } .lp-pf-c3 { left: 8%; bottom: 0; animation-delay: -4s; }
+  @keyframes pfChip { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+  .lp-pf .lp-duty-card { margin-top: 64px; }
+  .lp-checks-k li { align-items: center; }
+  @media (max-width: 900px) {
+    .lp-tl { grid-template-columns: 1fr; gap: 26px; } .lp-tl::before, .lp-tl::after { display: none; }
+    .lp-pf-split { grid-template-columns: 1fr; }
+    .lp-pf-c2 { right: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lp-pf-bg, .lp-pf-bg span, .lp-pf-halo::before, .lp-pf-halo span, .lp-pf-chip, .lp-tl li.is-plan .lp-tl-dot::after { animation: none !important; }
+    .lp-tl li, .lp-tl::before, .lp-tl::after { transition: none; }
+  }
+
+  /* ── Business Hub: kräftiges Band im Verlauf der Hauptseite ── */
+  .lp-hubsec { background: radial-gradient(700px 400px at 90% 0%, rgba(114,212,248,0.35), rgba(114,212,248,0) 65%), linear-gradient(120deg, #1e8ad9 0%, #0d58b3 48%, #3b2f86 100%) !important; border-bottom: 0 !important; color: #ffffff; }
+  .lp-hubsec::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px); background-size: 22px 22px; pointer-events: none; }
+  .lp-hubsec::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 35%; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0) 100%); animation: hubShine 9s ease-in-out infinite; pointer-events: none; }
+  @keyframes hubShine { 0%, 20% { left: -40%; } 70%, 100% { left: 110%; } }
+  .lp-hubsec > * { position: relative; z-index: 1; }
+  .lp-hub-l .lp-pill { background: rgba(255,255,255,0.14) !important; border-color: rgba(255,255,255,0.3) !important; color: #ffffff !important; }
+  .lp-hub-l h2 { color: #ffffff !important; } .lp-hub-l p { color: rgba(255,255,255,0.86) !important; }
+  .lp-hub-btn { background: #ffffff !important; color: #0d58b3 !important; }
+  .lp-hub-btn:hover { background: #eef5fd !important; box-shadow: 0 14px 26px -12px rgba(0,0,0,0.4); }
+  .lp-hub-plus { color: #bfe9fb !important; } .lp-hub-plus::before, .lp-hub-plus::after { background: rgba(255,255,255,0.25) !important; }
+  .lp-hub-mod { background: rgba(255,255,255,0.1) !important; border-color: rgba(255,255,255,0.22) !important; color: #ffffff !important; backdrop-filter: blur(6px); }
+  .lp-hub-mod:hover { background: rgba(255,255,255,0.18) !important; border-color: rgba(255,255,255,0.45) !important; }
+  .lp-hub-mod .i { background: #ffffff !important; color: #0d58b3 !important; }
+  .lp-hub-start { background: #ffffff !important; color: var(--lp-ink) !important; box-shadow: 0 20px 40px -20px rgba(0,0,0,0.45); }
+  .lp-hub-start small { color: var(--muted) !important; }
+  .lp-hub-start em { background: var(--lp-mint) !important; color: var(--lp-green-dark) !important; }
+  @media (prefers-reduced-motion: reduce) { .lp-hubsec::after { animation: none; } }
+</style>
+
+<div class="lp" lang="de">
+
+  <!-- ── KOPFZEILE (reduziert) ───────────────────────────── -->
+  <!--@produktleiste-->
+  <!--@kopfzeile-->
+
+  <!-- ── HERO ────────────────────────────────────────────── -->
+  <section class="lp-hero">
+    <div class="lp-wrap">
+      <div class="lp-hero-grid">
+
+        <div class="lp-hero-txt">
+          <span class="lp-hero-badge"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span>Erfüllt die Pflicht zur Arbeitszeiterfassung</span>
+          <h1>Arbeitszeit digital erfassen. <span>Einfach, sicher und gesetzeskonform.</span></h1>
+          <p class="lp-hero-lead">Mit der Zeiterfassung im CTK Business Hub buchen Ihre Mitarbeiter Kommen und Gehen am Terminal, im Browser oder per App. Urlaub, Krankmeldungen und das Arbeitszeitkonto laufen digital mit – ohne Stundenzettel, ohne Excel.</p>
+          <div class="lp-ctas">
+            <a class="btn lp-btn lp-btn-green btn-glow lp-glow" href="https://outlook.office.com/book/TerminbuchungBeratungsgesprch@ctk-gmbh.de/" target="_blank" rel="noopener noreferrer">
+              Demo vereinbaren
+              <span class="btn-chip lp-chip"><svg class="lu" data-a="nudge" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+            </a>
+            <a class="btn lp-btn lp-btn-line" href="#preis">Preis ansehen</a>
+          </div>
+          <p class="lp-hero-price"><strong>2,50 €</strong> je Mitarbeiter und Monat zzgl. MwSt. – ohne Grundlizenz</p>
+          <ul class="lp-trust" role="list">
+            <li><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>DSGVO-konform · in Deutschland gehostet</li>
+            <li><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg>Persönlicher Support</li>
+            <li><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Ohne Grundlizenz buchbar</li>
+          </ul>
+        </div>
+
+        <div class="lp-hero-vis">
+          <svg class="lp-seal-hero" viewBox="0 0 200 200" role="img" aria-label="Siegel: Gesetzeskonforme Arbeitszeiterfassung nach dem BAG-Urteil 2022">
+            <defs><path id="sealArcHero" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0"></path></defs>
+            <circle cx="100" cy="100" r="98" fill="#96c11f"></circle>
+            <circle cx="100" cy="100" r="91" fill="none" stroke="#062a45" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="1.5 4.5"></circle>
+            <g class="seal-ring"><text fill="#062a45" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="2"><textPath href="#sealArcHero" textLength="466" lengthAdjust="spacing">GESETZESKONFORM · ARBEITSZEITERFASSUNG · </textPath></text></g>
+            <circle cx="100" cy="100" r="60" fill="#062a45"></circle>
+            <circle cx="100" cy="100" r="54" fill="none" stroke="#96c11f" stroke-opacity="0.45" stroke-width="1"></circle>
+            <path d="M85 88 l10 10 l20 -21" fill="none" stroke="#96c11f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+            <text x="100" y="122" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="1.4">BAG-URTEIL</text>
+            <text x="100" y="138" text-anchor="middle" fill="#96c11f" font-family="Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">2022</text>
+          </svg>
+          <div class="lp-frame">
+            <div class="lp-frame-bar"><span class="d"><span></span><span></span><span></span></span><span class="u">app.ctkhub.de/zeiterfassung</span></div>
+            <img src="/assets/auswertung-zeiten.webp" width="1400" height="1191" alt="Auswertung der Arbeitszeit als Journal mit Soll-, Ist- und Überstundenspalte, davor die Detailansicht der gewerteten Zeiten eines Tages.">
+          </div>
+          <div class="lp-float lp-float-1"><span class="lp-float-i"><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span><span><b>Kommen gebucht</b><small>07:58 · per App</small></span></div>
+          <div class="lp-float lp-float-2"><span class="lp-float-i"><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span><b>Urlaub genehmigt</b><small>12.–16. August</small></span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GESETZLICHE PFLICHT ─────────────────────────────── -->
+  <section class="lp-sec lp-mintbg lp-pf" id="pflicht">
+    <div class="lp-pf-bg" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="lp-wrap lp-pf-in">
+
+      <div class="lp-head">
+        <span class="lp-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg>Gesetzliche Pflicht</span>
+        <h2>Arbeitszeiterfassung ist Pflicht. Sind Sie vorbereitet?</h2>
+        <p>Arbeitgeber in Deutschland müssen die Arbeitszeit ihrer Mitarbeiter systematisch erfassen – Stundenzettel und Excel-Listen stoßen dabei schnell an ihre Grenzen.</p>
+      </div>
+
+      <ol class="lp-tl" role="list">
+        <li>
+          <span class="lp-tl-dot" aria-hidden="true"></span>
+          <span class="lp-tl-k">Mai 2019 · EuGH</span>
+          <span class="lp-tl-h">Erfassungssystem gefordert</span>
+          <p>Arbeitszeit objektiv, verlässlich und zugänglich erfassen (Rs. C-55/18).</p>
+        </li>
+        <li>
+          <span class="lp-tl-dot" aria-hidden="true"></span>
+          <span class="lp-tl-k">September 2022 · BAG</span>
+          <span class="lp-tl-h">Pflicht gilt in Deutschland</span>
+          <p>Beginn, Ende und Überstunden sind zu erfassen (1 ABR 22/21).</p>
+        </li>
+        <li class="is-plan">
+          <span class="lp-tl-dot" aria-hidden="true"></span>
+          <span class="lp-tl-k">In Planung · Arbeitszeitgesetz</span>
+          <span class="lp-tl-h">Elektronisch als Standard</span>
+          <p>Die Reform sieht voraussichtlich die elektronische Aufzeichnung vor.</p>
+        </li>
+      </ol>
+
+      <div class="lp-pf-split">
+        <div class="lp-pf-vis">
+          <div class="lp-pf-halo" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="lp-pf-frame">
+            <div class="lp-pf-bar"><span></span><span></span><span></span><i>app.ctkhub.de/anwesenheit</i></div>
+            <img src="/assets/hero-auswertung.webp" width="1400" height="760" loading="lazy" alt="Journal der Anwesenheit im CTK Business Hub mit Soll-, Ist- und Überstundenspalte für jeden Tag.">
+          </div>
+          <div class="lp-pf-chip lp-pf-c1" aria-hidden="true"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span><b>Beginn &amp; Ende</b><small>täglich erfasst</small></span></div>
+          <div class="lp-pf-chip lp-pf-c2" aria-hidden="true"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span><b>Überstunden</b><small>nachvollziehbar</small></span></div>
+          <div class="lp-pf-chip lp-pf-c3" aria-hidden="true"><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span><b>Nachweis</b><small>digital dokumentiert</small></span></div>
+        </div>
+
+        <div class="lp-duty-card">
+          <svg class="lp-seal-card" viewBox="0 0 200 200" role="img" aria-label="Siegel: Gesetzeskonforme Arbeitszeiterfassung nach dem BAG-Urteil 2022">
+          <defs><path id="sealArcCard" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0"></path></defs>
+          <circle cx="100" cy="100" r="98" fill="#96c11f"></circle>
+          <circle cx="100" cy="100" r="91" fill="none" stroke="#062a45" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="1.5 4.5"></circle>
+          <g class="seal-ring"><text fill="#062a45" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="2"><textPath href="#sealArcCard" textLength="466" lengthAdjust="spacing">GESETZESKONFORM · ARBEITSZEITERFASSUNG · </textPath></text></g>
+          <circle cx="100" cy="100" r="60" fill="#062a45"></circle>
+          <circle cx="100" cy="100" r="54" fill="none" stroke="#96c11f" stroke-opacity="0.45" stroke-width="1"></circle>
+          <path d="M85 88 l10 10 l20 -21" fill="none" stroke="#96c11f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+          <text x="100" y="122" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="1.4">BAG-URTEIL</text>
+          <text x="100" y="138" text-anchor="middle" fill="#96c11f" font-family="Inter, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">2022</text>
+        </svg>
+          <h3>Mit der Zeiterfassung im CTK Business Hub bestens aufgestellt</h3>
+          <ul class="lp-checks lp-checks-k" role="list">
+            <li><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span><b>Beginn, Ende und Dauer erfasst</b></span></li>
+            <li><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span><b>Überstunden im Journal auswertbar</b></span></li>
+            <li><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span><b>Buchungen und Anträge digital dokumentiert</b></span></li>
+            <li><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span><b>Jeder sieht sein Arbeitszeitkonto selbst ein</b></span></li>
+            <li><span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span><b>Schon heute vollständig elektronisch</b></span></li>
+          </ul>
+          <p class="lp-note">Hinweis: Diese Übersicht dient der Orientierung und ersetzt keine Rechtsberatung. Stand: Dezember 2026.</p>
+        </div>
+      </div>
+
+    </div>
+    <script>
+    (function () {
+      var tl = document.querySelector('.lp-tl'); if (!tl) return;
+      if (!('IntersectionObserver' in window)) { tl.classList.add('is-in'); return; }
+      var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { tl.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.4 });
+      io.observe(tl);
+    })();
+    </script>
+  </section>
+
+  <!-- ── FUNKTIONEN ──────────────────────────────────────── -->
+  <section class="lp-sec" id="funktionen">
+    <div class="lp-wrap lp-stack">
+      <div class="lp-head">
+        <span class="lp-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13"/></svg>Funktionen</span>
+        <h2>Alles, was Ihre Zeiterfassung braucht – nichts, was aufhält</h2>
+        <p>Von der Buchung über den Urlaubsantrag bis zur Auswertung: Die Zeiterfassung im CTK Business Hub deckt den ganzen Ablauf ab – für Mitarbeiter und Teamleitung.</p>
+      </div>
+
+<!--@block-arbeitszeit-->
+
+      <div class="lp-tiles">
+        <div class="lp-tile hov"><span class="lp-tile-i"><svg class="lu" data-a="nudge" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg></span><span><b>Kommen &amp; Gehen</b><span class="t">Buchen im Büro, im Homeoffice oder beim Kunden.</span></span></div>
+        <div class="lp-tile hov"><span class="lp-tile-i"><svg class="lu" data-a="pop" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="m9 15 2 2 4-4"></path></svg></span><span><b>Urlaubsanträge</b><span class="t">Digital stellen, genehmigen und dokumentieren.</span></span></div>
+        <div class="lp-tile hov"><span class="lp-tile-i"><svg class="lu" data-a="pulse" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg></span><span><b>Krankmeldungen</b><span class="t">Ohne Papierformular, nachvollziehbar abgelegt.</span></span></div>
+        <div class="lp-tile hov"><span class="lp-tile-i"><svg class="lu" data-a="pop" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></span><span><b>Anwesenheitsübersicht</b><span class="t">Auf einen Blick sehen, wer heute da ist.</span></span></div>
+        <div class="lp-tile hov"><span class="lp-tile-i"><svg class="lu" data-a="tick" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span><span><b>Arbeitszeitkonto</b><span class="t">Soll, Ist und Überstunden – für jeden einsehbar.</span></span></div>
+        <div class="lp-tile hov"><span class="lp-tile-i"><svg class="lu" data-a="rise" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg></span><span><b>Auswertungen</b><span class="t">Grundlage für Planung und Lohnabrechnung.</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GERÄTE ──────────────────────────────────────────── -->
+  <section class="lp-sec lp-dev" id="geraete">
+    <div class="lp-wrap lp-stack">
+      <div class="lp-head">
+        <span class="lp-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Überall buchen</span>
+        <h2>Gebucht wird dort, wo gearbeitet wird</h2>
+        <p>Im Betrieb, am Schreibtisch oder unterwegs – Ihre Mitarbeiter nutzen den Weg, der zu ihrem Arbeitsplatz passt. Jede Buchung landet sofort im selben Arbeitszeitkonto.</p>
+      </div>
+
+      <div class="dv">
+        <div class="dv-devs">
+
+          <div class="dv-card dv-c0">
+            <div class="dv-screen dv-term" aria-hidden="true">
+              <div class="dv-term-face">
+                <span class="dv-term-time">07:58</span>
+                <span class="dv-term-date">Montag, 14. Dezember</span>
+                <span class="dv-term-btns"><span class="dv-press">Kommen</span><span>Gehen</span></span>
+              </div>
+              <span class="dv-toast"><span class="dv-toast-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>Kommen gebucht · 07:58</span>
+            </div>
+            <div class="dv-txt">
+              <span class="dv-i"><svg class="lu" data-a="pop" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"></rect><line x1="12" x2="12.01" y1="18" y2="18"></line></svg></span>
+              <div><h3>Am Terminal</h3><p>Im Betrieb buchen Mitarbeiter direkt vor Ort beim Kommen und Gehen.</p></div>
+            </div>
+          </div>
+
+          <div class="dv-card dv-c1">
+            <div class="dv-screen dv-brow" aria-hidden="true">
+              <div class="dv-brow-bar"><span></span><span></span><span></span><i>app.ctkhub.de</i></div>
+              <div class="dv-brow-body">
+                <span class="dv-brow-hi">Guten Morgen, Sabine</span>
+                <span class="dv-brow-sub">Heute · Soll 8:00 Std.</span>
+                <span class="dv-brow-btn dv-press">Kommen buchen</span>
+              </div>
+              <span class="dv-toast"><span class="dv-toast-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>Kommen gebucht · 08:12</span>
+            </div>
+            <div class="dv-txt">
+              <span class="dv-i"><svg class="lu" data-a="pop" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>
+              <div><h3>Im Browser</h3><p>Am Arbeitsplatz oder im Homeoffice – direkt im Browser, ohne Installation.</p></div>
+            </div>
+          </div>
+
+          <div class="dv-card dv-c2">
+            <div class="dv-screen dv-app" aria-hidden="true">
+              <div class="dv-phone">
+                <span class="dv-phone-notch"></span>
+                <span class="dv-phone-ring"><b>08:40</b><small>Unterwegs</small></span>
+                <span class="dv-phone-btn dv-press">Kommen</span>
+              </div>
+              <span class="dv-toast"><span class="dv-toast-ok"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span>Kommen gebucht · 08:40</span>
+            </div>
+            <div class="dv-txt">
+              <span class="dv-i"><svg class="lu" data-a="wiggle" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect><path d="M12 18h.01"></path></svg></span>
+              <div><h3>Per App</h3><p>Unterwegs oder beim Kunden – mit der mobilen App auf dem Smartphone.</p></div>
+            </div>
+          </div>
+
+        </div>
+
+        <svg class="dv-lines" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="dv-l dv-l0" d="M200 0 C200 55 600 45 600 100"></path>
+          <path class="dv-l dv-l1" d="M600 0 L600 100"></path>
+          <path class="dv-l dv-l2" d="M1000 0 C1000 55 600 45 600 100"></path>
+        </svg>
+
+        <div class="dv-konto">
+          <div class="dv-konto-head">
+            <span class="dv-konto-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span>
+            <b>Arbeitszeitkonto · heute</b>
+            <span class="dv-live"><span></span>Live</span>
+          </div>
+          <div class="dv-rows" aria-hidden="true">
+            <div class="dv-row dv-r0"><span class="dv-t">07:58</span><span class="dv-n">M. Huber</span><span class="dv-via">Terminal</span><span class="dv-st">anwesend</span></div>
+            <div class="dv-row dv-r1"><span class="dv-t">08:12</span><span class="dv-n">S. Lang</span><span class="dv-via">Browser</span><span class="dv-st">anwesend</span></div>
+            <div class="dv-row dv-r2"><span class="dv-t">08:40</span><span class="dv-n">T. Maier</span><span class="dv-via">App</span><span class="dv-st">anwesend</span></div>
+          </div>
+          <p class="dv-konto-foot">Dieselben Daten, dieselbe Buchung – kein Übertragen, kein Abgleich am Monatsende.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SO STARTEN SIE ──────────────────────────────────── -->
+  <section class="lp-sec">
+    <div class="lp-wrap lp-stack">
+      <div class="lp-head">
+        <span class="lp-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>In drei Schritten</span>
+        <h2>So einfach starten Sie</h2>
+      </div>
+      <div class="lp-steps">
+        <div class="lp-step"><h3>Demo vereinbaren</h3><p>Sie zeigen uns, wie bei Ihnen heute erfasst wird – wir zeigen Ihnen die Zeiterfassung im CTK Business Hub. Unverbindlich und ohne Vorbereitung.</p></div>
+        <div class="lp-step"><h3>Gemeinsam einrichten</h3><p>Wir begleiten die Einführung persönlich – mit festen Ansprechpartnern statt anonymem Call-Center.</p></div>
+        <div class="lp-step"><h3>Loslegen</h3><p>Ihre Mitarbeiter buchen am Terminal, im Browser oder per App. Die Teamleitung genehmigt und wertet aus.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PREIS ───────────────────────────────────────────── -->
+  <section class="lp-sec lp-mintbg" id="preis">
+    <div class="lp-wrap lp-price">
+      <div class="lp-price-l">
+        <span class="lp-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></svg>Preis</span>
+        <h2 class="lp-h2">Ein fairer Preis, der mit Ihrem Team wächst</h2>
+        <p class="lp-p">Sie zahlen nur für Mitarbeiter, die Zeiten erfassen – ohne Grundlizenz und ohne weitere Module. Wenn Sie später mehr brauchen, erweitern Sie auf den kompletten Business Hub.</p>
+      </div>
+      <div class="lp-price-card">
+        <div class="lp-price-top">
+          <span class="lp-price-name">Zeiterfassung im CTK Business Hub</span>
+          <span class="lp-price-tag">Ohne Grundlizenz</span>
+        </div>
+        <div class="lp-price-v"><strong>2,50 €</strong><span>je Mitarbeiter / Monat<br>zzgl. MwSt.</span></div>
+        <div class="lp-price-ex">Beispiel: <b>20 Mitarbeiter</b> = <b>50,00 €</b> im Monat zzgl. MwSt.</div>
+        <ul class="lp-price-list" role="list">
+          <li><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Kommen- und Gehen-Buchungen</li>
+          <li><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Urlaub &amp; Krankmeldung</li>
+          <li><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Arbeitszeitkonto &amp; Auswertungen</li>
+          <li><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Terminal, Browser und App</li>
+          <li><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>Persönlicher Support</li>
+        </ul>
+        <div class="lp-price-btns">
+          <a class="btn lp-btn lp-btn-navy" href="https://outlook.office.com/book/TerminbuchungBeratungsgesprch@ctk-gmbh.de/" target="_blank" rel="noopener noreferrer">Demo vereinbaren</a>
+          <a class="btn lp-btn lp-ghost" href="/preise/?modus=zeit">Preis berechnen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── BUSINESS HUB ────────────────────────────────────── -->
+  <section class="lp-sec lp-hubsec">
+    <div class="lp-wrap">
+      <div class="lp-hub">
+        <div class="lp-hub-l">
+          <span class="lp-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>CTK Business Hub</span>
+          <h2>Mehr als Zeiterfassung? Die Lösung wächst mit.</h2>
+          <p>Die Zeiterfassung ist Teil des CTK Business Hub – der Plattform für den digitalen Arbeitsalltag. Ticketing, Inventar, Wartungen, Besprechungen und Abrechnung arbeiten auf derselben Datenbasis und lassen sich jederzeit dazubuchen.</p>
+          <a class="btn lp-hub-btn" href="/">Business Hub entdecken<svg class="lu" data-a="nudge" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+        </div>
+        <div class="lp-hub-mods">
+          <a class="lp-hub-start" href="/module/zeiterfassung/"><span class="i"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span><span>Zeiterfassung<small>Kommen &amp; Gehen, Urlaub, Arbeitszeitkonto</small></span><em>Ihr Einstieg</em></a>
+          <span class="lp-hub-plus">Jederzeit erweiterbar</span>
+          <a class="lp-hub-mod hov" href="/module/ticketing/"><span class="i"><svg class="lu" data-a="pop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg></span>Ticketing</a>
+          <a class="lp-hub-mod hov" href="/module/inventar/"><span class="i"><svg class="lu" data-a="pop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span>Inventar</a>
+          <a class="lp-hub-mod hov" href="/module/wartungen/"><span class="i"><svg class="lu" data-a="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg></span>Wartungen</a>
+          <a class="lp-hub-mod hov" href="/module/besprechungen/"><span class="i"><svg class="lu" data-a="pop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg></span>Besprechungen</a>
+          <a class="lp-hub-mod hov" href="/module/abrechnung/"><span class="i"><svg class="lu" data-a="pop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h5"></path><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"></path></svg></span>Abrechnung</a>
+          <a class="lp-hub-mod hov" href="/module/kundenportal/"><span class="i"><svg class="lu" data-a="nudge" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 17 5-5-5-5"></path><path d="M15 12H3"></path><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path></svg></span>Kundenportal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ─────────────────────────────────────────────── -->
+  <section class="lp-sec" id="faq">
+    <div class="lp-wrap lp-stack">
+      <div class="lp-head">
+        <span class="lp-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Häufige Fragen</span>
+        <h2>Gut zu wissen</h2>
+      </div>
+      <div class="lp-faq">
+        <details open>
+          <summary>Muss ich die Arbeitszeit meiner Mitarbeiter erfassen?</summary>
+          <div class="a">Ja. Nach dem Beschluss des Bundesarbeitsgerichts vom 13. September 2022 (1 ABR 22/21) sind Arbeitgeber in Deutschland verpflichtet, ein System einzuführen, mit dem Beginn und Ende der täglichen Arbeitszeit einschließlich Überstunden erfasst werden. Grundlage ist das Urteil des Europäischen Gerichtshofs vom 14. Mai 2019.</div>
+        </details>
+        <details>
+          <summary>Muss die Zeiterfassung elektronisch erfolgen?</summary>
+          <div class="a">Eine bestimmte Form ist derzeit noch nicht verbindlich im Gesetz festgelegt. Der Gesetzgeber plant jedoch, die Aufzeichnung im Arbeitszeitgesetz zu regeln – voraussichtlich in elektronischer Form. Mit der Zeiterfassung im CTK Business Hub sind Sie darauf bereits heute vorbereitet.</div>
+        </details>
+        <details>
+          <summary>Brauche ich dafür den kompletten Business Hub?</summary>
+          <div class="a">Nein. Die Zeiterfassung können Sie einzeln buchen – für 2,50 € je Mitarbeiter und Monat zzgl. MwSt., ohne Grundlizenz und ohne weitere Module. Wenn Sie später mehr brauchen, lässt sie sich zum kompletten Business Hub erweitern.</div>
+        </details>
+        <details>
+          <summary>Auf welchen Geräten können Mitarbeiter buchen?</summary>
+          <div class="a">Am Terminal im Betrieb, im Browser am Arbeitsplatz oder im Homeoffice und per App auf dem Smartphone. Alle Buchungen landen im selben Arbeitszeitkonto.</div>
+        </details>
+        <details>
+          <summary>Wo werden die Daten gespeichert?</summary>
+          <div class="a">Der CTK Business Hub wird in Deutschland gehostet und arbeitet DSGVO-konform – das gilt auch für die Zeiterfassung.</div>
+        </details>
+        <details>
+          <summary>Wie läuft die Einführung ab?</summary>
+          <div class="a">Nach einem unverbindlichen Demo-Termin begleiten wir die Einführung persönlich. Sie haben feste Ansprechpartner, die das System kennen – statt eines anonymen Call-Centers.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABSCHLUSS / KONTAKT ─────────────────────────────── -->
+  <section class="lp-cta" id="kontakt">
+    <div class="lp-wrap lp-cta-grid">
+      <div class="lp-cta-l">
+        <span class="lp-pill" style="background: rgba(150,193,31,0.14); border-color: rgba(150,193,31,0.4); color: #d9f08f;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Kontakt</span>
+        <h2>Bereit für die digitale Zeiterfassung?</h2>
+        <p>Zeigen Sie uns, wie bei Ihnen heute erfasst wird – wir zeigen Ihnen in einer unverbindlichen Demo, wie es mit der Zeiterfassung im CTK Business Hub aussieht.</p>
+        <a class="btn lp-btn lp-btn-green" href="https://outlook.office.com/book/TerminbuchungBeratungsgesprch@ctk-gmbh.de/" target="_blank" rel="noopener noreferrer">
+          Termin direkt buchen
+          <span class="btn-chip lp-chip"><svg class="lu" data-a="nudge" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span>
+        </a>
+      </div>
+      <div class="lp-contact">
+        <div class="lp-contact-p">
+          <img src="/assets/david-werner.webp" width="240" height="240" alt="David Werner, Vertrieb Business Software bei der CTK GmbH">
+          <div><b>David Werner</b><span>Vertrieb Business Software</span></div>
+        </div>
+        <hr>
+        <div>
+          <a href="mailto:david.werner@ctk-gmbh.de"><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg>david.werner@ctk-gmbh.de</a>
+          <a href="tel:+49846364230"><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>+49 (8463) 64 23-0</a>
+          <span class="adr"><svg class="lu" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>CTK GmbH, An der Gredl 3, 91171 Greding</span>
+        </div>
+        <span class="resp-pill"><span class="resp-dot" aria-hidden="true"></span>Antwort innerhalb von 24 Stunden</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────────── -->
+  <footer class="lp-footer">
+    <div class="lp-footer-in">
+      <img src="/assets/CTK-Business-Hub_dark.svg" width="481" height="124" alt="CTK Business Hub">
+      <nav aria-label="Fußzeile">
+        <a href="/">Business Hub</a>
+        <a href="/module/zeiterfassung/">Modul Zeiterfassung</a>
+        <a href="/preise/?modus=zeit">Preise</a>
+        <a href="https://www.ctk-gmbh.de/impressum" target="_blank" rel="noopener noreferrer">Impressum</a>
+        <a href="https://www.ctk-gmbh.de/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+      </nav>
+      <small>Die Zeiterfassung ist ein Modul des CTK Business Hub – ein Produkt der CTK GmbH · © 2026 CTK Group. Alle Rechte vorbehalten.</small>
+    </div>
+  </footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Muss ich die Arbeitszeit meiner Mitarbeiter erfassen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Nach dem Beschluss des Bundesarbeitsgerichts vom 13. September 2022 (1 ABR 22/21) sind Arbeitgeber in Deutschland verpflichtet, ein System einzuführen, mit dem Beginn und Ende der täglichen Arbeitszeit einschließlich Überstunden erfasst werden." } },
+    { "@type": "Question", "name": "Muss die Zeiterfassung elektronisch erfolgen?", "acceptedAnswer": { "@type": "Answer", "text": "Eine bestimmte Form ist derzeit noch nicht verbindlich im Gesetz festgelegt. Der Gesetzgeber plant jedoch, die Aufzeichnung im Arbeitszeitgesetz zu regeln – voraussichtlich in elektronischer Form." } },
+    { "@type": "Question", "name": "Brauche ich dafür den kompletten Business Hub?", "acceptedAnswer": { "@type": "Answer", "text": "Nein. Die Zeiterfassung können Sie einzeln buchen – für 2,50 € je Mitarbeiter und Monat zzgl. MwSt., ohne Grundlizenz und ohne weitere Module." } },
+    { "@type": "Question", "name": "Auf welchen Geräten können Mitarbeiter buchen?", "acceptedAnswer": { "@type": "Answer", "text": "Am Terminal im Betrieb, im Browser und per App auf dem Smartphone. Alle Buchungen landen im selben Arbeitszeitkonto." } }
+  ]
+}
+</script>

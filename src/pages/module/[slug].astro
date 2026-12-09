@@ -1,0 +1,25 @@
+---
+// Modulunterseiten unter /module/<slug>/ – Inhalte in src/landingpage/module.ts,
+// der Einblick-Block kommt aus src/landingpage/bloecke/.
+import landingpage from '../../landingpage/index.html?raw';
+import arbeitszeit from '../../landingpage/bloecke/arbeitszeit.html?raw';
+import ticketing from '../../landingpage/bloecke/ticketing.html?raw';
+import organisation from '../../landingpage/bloecke/organisation.html?raw';
+import geraete from '../../landingpage/bloecke/geraete.html?raw';
+import abrechnung from '../../landingpage/bloecke/abrechnung.html?raw';
+import { baueSeite } from '../../landingpage/seite';
+import { MODULE, modul, modulSeite } from '../../landingpage/module';
+
+export function getStaticPaths() {
+  return MODULE.map((m) => ({ params: { slug: m.slug } }));
+}
+
+const m = modul(Astro.params.slug)!;
+const seite = baueSeite(landingpage, modulSeite(m, { arbeitszeit, ticketing, organisation, geraete, abrechnung }), {
+  title: m.seo.title,
+  description: m.seo.description,
+  canonical: `/module/${m.slug}/`,
+});
+---
+
+<Fragment set:html={seite} />

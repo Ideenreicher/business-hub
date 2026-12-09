@@ -75,7 +75,7 @@
       <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 720px; margin: 0 auto; text-align: center;">
         <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--band-brand); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><path d="M7 7h.01"/></svg>Preise</span>
         <h1 style="font-size: clamp(30px, 4.4vw, 46px); font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; color: var(--fg); text-wrap: balance;">Transparent lizenziert. Live berechnet.</h1>
-        <p style="font-size: 18px; line-height: 1.6; color: var(--muted); text-wrap: pretty;">Entscheiden Sie, ob Sie den kompletten Business Hub oder nur die Zeiterfassung nutzen möchten. Stellen Sie Ihre Größe ein, wählen Sie Ihre Module – den Preis sehen Sie sofort.</p>
+        <p style="font-size: 18px; line-height: 1.6; color: var(--muted); text-wrap: pretty;">Entscheiden Sie, ob Sie den kompletten Business Hub oder nur die Zeiterfassung nutzen möchten. Stellen Sie Ihre Größe ein, wählen Sie Ihre Module – den Preis sehen Sie sofort. Alle Preise zzgl. der gesetzlichen MwSt.</p>
       </div>
 
       <div class="pr-grid">
@@ -90,7 +90,7 @@
               <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
                 <span style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--fg);"><span style="display: inline-flex; color: var(--brand);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg></span>Business Hub</span>
                 <span style="font-size: 13px; line-height: 1.5; color: var(--muted);">Grundlizenz inklusive Ticketing – mit frei wählbaren Modulen.</span>
-                <span style="font-size: 14px; font-weight: 700; color: var(--brand);">ab 15,00 € je User / Monat</span>
+                <span style="font-size: 14px; font-weight: 700; color: var(--brand);">ab 15,00 € je User / Monat zzgl. MwSt.</span>
               </span>
             </button>
             <button type="button" role="radio" class="pr-mode" data-pr-mode="zeit" aria-checked="false">
@@ -98,7 +98,7 @@
               <span style="display: flex; flex-direction: column; gap: 4px; min-width: 0;">
                 <span style="display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--fg);"><span style="display: inline-flex; color: var(--brand);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg></span>Nur Zeiterfassung</span>
                 <span style="font-size: 13px; line-height: 1.5; color: var(--muted);">Zeiterfassung allein, ohne Grundlizenz und ohne weitere Module.</span>
-                <span style="font-size: 14px; font-weight: 700; color: var(--brand);">2,50 € je Zeiterfassungsuser / Monat</span>
+                <span style="font-size: 14px; font-weight: 700; color: var(--brand);">2,50 € je Zeiterfassungsuser / Monat zzgl. MwSt.</span>
               </span>
             </button>
             </div>
@@ -124,7 +124,7 @@
               <div class="pr-tier" data-min="10"><div style="font-size: 12px; color: var(--muted);">10–24 User</div><div style="font-size: 15px; font-weight: 700; color: var(--fg);">16,00 €</div></div>
               <div class="pr-tier" data-min="25"><div style="font-size: 12px; color: var(--muted);">ab 25 User</div><div style="font-size: 15px; font-weight: 700; color: var(--fg);">15,00 €</div></div>
             </div>
-            <p id="pr-users-hint" style="font-size: 13px; color: var(--muted);">Preis je User und Monat, gestaffelt nach Anzahl.</p>
+            <p id="pr-users-hint" style="font-size: 13px; color: var(--muted);">Preis je User und Monat zzgl. MwSt., gestaffelt nach Anzahl.</p>
 
             <div id="pr-max-note" hidden role="status" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; padding: 16px 20px; border-radius: 14px; background: var(--brand-soft); border: 1px solid #bae0ff;">
               <span style="font-size: 14px; line-height: 1.5; color: var(--fg);"><strong>500 User erreicht.</strong> Für größere Unternehmen erstellen wir Ihnen ein individuelles Angebot.</span>
@@ -154,7 +154,7 @@
           </div>
 
           <div id="pr-base" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px;">
-          <button type="button" class="mod-card hov pr-mod is-on" data-mod="ticketing" data-name="Ticketing" data-fixed="1" aria-pressed="true" aria-disabled="true" style="--m: #006cb5; --m-line: #8bc8fa; --m-soft: #eff8ff; --m-border: #dcf0ff;">
+          <button type="button" class="mod-card hov pr-mod is-on" data-mod="ticketing" data-name="Ticketing" data-fixed="1" aria-pressed="true" aria-disabled="true" style="--m: #0d58b3; --m-line: #8bc8fa; --m-soft: #eff8ff; --m-border: #dcf0ff;">
             <span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
               <span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; background: var(--m-soft); color: var(--m); flex-shrink: 0;">
                 <svg class="lu" data-a="pop" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M13 5v2"></path><path d="M13 17v2"></path><path d="M13 11v2"></path></svg>
@@ -165,7 +165,7 @@
               <span style="font-size: 16px; font-weight: 700; color: var(--fg);">Ticketing</span>
               <span style="font-size: 13px; line-height: 1.55; color: var(--muted);">Support-Vorgänge mit Verlauf, Status und Tätigkeitsbuchung.</span>
             </span>
-            <span style="align-self: flex-start; margin-top: auto; padding: 3px 10px; border-radius: 999px; background: var(--m-soft); font-size: 12px; font-weight: 700; color: #025a98;">In der Grundlizenz enthalten</span>
+            <span style="align-self: flex-start; margin-top: auto; padding: 3px 10px; border-radius: 999px; background: var(--m-soft); font-size: 12px; font-weight: 700; color: #0a4791;">In der Grundlizenz enthalten</span>
           </button>
           <button type="button" class="mod-card hov pr-mod" data-mod="zeit" data-name="Zeiterfassung" data-price="user:2.5" aria-pressed="false" style="--m: oklch(0.52 0.13 220); --m-line: oklch(0.80 0.10 220); --m-soft: oklch(0.955 0.038 220); --m-border: oklch(0.91 0.032 220);">
             <span style="display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;">
@@ -184,7 +184,7 @@
 
           <div style="display: flex; flex-direction: column; gap: 6px;">
             <h3 style="font-size: 18px; font-weight: 700; color: var(--fg);">Module hinzufügen</h3>
-            <p style="font-size: 14px; color: var(--muted);">Feste Monatspauschale pro Unternehmen – unabhängig von der Anzahl der Benutzer. Klicken zum Hinzufügen oder Abwählen.</p>
+            <p style="font-size: 14px; color: var(--muted);">Feste Monatspauschale pro Unternehmen zzgl. MwSt. – unabhängig von der Anzahl der Benutzer. Klicken zum Hinzufügen oder Abwählen.</p>
           </div>
 
           <div id="pr-mods" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px;">
@@ -271,19 +271,19 @@
 
         </div>
 
-        <aside class="pr-sum" aria-labelledby="pr-sum-title" style="position: sticky; top: 100px; display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 4vw, 30px); border-radius: 20px; background: linear-gradient(135deg, #006cb5 0%, 66%, #00497f 100%); color: #ffffff;">
+        <aside class="pr-sum" aria-labelledby="pr-sum-title" style="position: sticky; top: 100px; display: flex; flex-direction: column; gap: 20px; padding: clamp(24px, 4vw, 30px); border-radius: 20px; background: linear-gradient(135deg, #0d58b3 0%, 66%, #2b3a8f 100%); color: #ffffff;">
           <div style="display: flex; flex-direction: column; gap: 6px;">
             <h3 id="pr-sum-title" style="font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.9);">Ihre monatlichen Kosten</h3>
             <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;">
               <span id="pr-total" aria-live="polite" aria-atomic="true" style="font-size: clamp(40px, 6vw, 52px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05;">0,00 €</span>
-              <span style="font-size: 15px; color: rgba(255,255,255,0.9);">/ Monat</span>
+              <span style="font-size: 15px; color: rgba(255,255,255,0.9);">/ Monat zzgl. MwSt.</span>
             </div>
             <span id="pr-per" style="font-size: 14px; color: rgba(255,255,255,0.9);"></span>
           </div>
           <div style="height: 1px; background: rgba(255,255,255,0.18);"></div>
           <div id="pr-lines" style="display: flex; flex-direction: column; gap: 10px;"></div>
           <div style="height: 1px; background: rgba(255,255,255,0.18);"></div>
-          <p id="pr-note" style="font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.9);">Monatliche Gesamtkosten = Benutzerlizenzen + gebuchte Modullizenzen.</p>
+          <p id="pr-note" style="font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.9);">Monatliche Gesamtkosten = Benutzerlizenzen + gebuchte Modullizenzen. Alle Preise zzgl. MwSt.</p>
           <a class="btn btn-accent" href="https://outlook.office.com/book/TerminbuchungBeratungsgesprch@ctk-gmbh.de/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 54px; padding: 0 12px 0 22px; border-radius: 12px; background: var(--accent); color: #032440; font-size: 16px; font-weight: 700;">
             Termin vereinbaren
             <span class="btn-chip" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: rgba(0,0,0,0.12);">
@@ -355,9 +355,9 @@
     $('pr-voll').hidden = solo; $('pr-solo').hidden = !solo;
     $('pr-tiers').hidden = solo; $('pr-users-hint').hidden = solo;
     $('pr-users-label').textContent = solo ? 'Wie viele Mitarbeiter sollen Zeiten erfassen?' : 'Wie viele Mitarbeiter arbeiten im Business Hub?';
-    $('pr-users-sub').textContent = solo ? '2,50 € je Zeiterfassungsuser – ohne Grundlizenz.' : 'Grundlizenz je Benutzer – inklusive Modul Ticketing.';
+    $('pr-users-sub').textContent = solo ? '2,50 € je Zeiterfassungsuser zzgl. MwSt. – ohne Grundlizenz.' : 'Grundlizenz je Benutzer – inklusive Modul Ticketing.';
     $('pr-users-unit').textContent = solo ? 'Zeiterfassungsuser' : 'User';
-    $('pr-note').textContent = solo ? 'Monatliche Gesamtkosten = Zeiterfassungsuser × 2,50 €.' : 'Monatliche Gesamtkosten = Benutzerlizenzen + gebuchte Modullizenzen.';
+    $('pr-note').textContent = solo ? 'Monatliche Gesamtkosten = Zeiterfassungsuser × 2,50 €. Alle Preise zzgl. MwSt.' : 'Monatliche Gesamtkosten = Benutzerlizenzen + gebuchte Modullizenzen. Alle Preise zzgl. MwSt.';
 
     var zeilen, summe;
     if (solo) {
@@ -410,6 +410,9 @@
     });
   });
 
-  render();
+  // /preise/?modus=zeit öffnet direkt mit "Nur Zeiterfassung" (Link von der Landingpage Zeiterfassung).
+  var start = new URLSearchParams(location.search).get('modus');
+  var startBtn = start && document.querySelector('.pr-mode[data-pr-mode="' + start + '"]');
+  if (startBtn) startBtn.click(); else render();
 })();
 </script>

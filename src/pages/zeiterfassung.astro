@@ -1,0 +1,19 @@
+---
+// Landingpage Zeiterfassung (eigenständiges Produkt, z. B. für Google Ads):
+// eigener Header und Footer, Head/Styles von der Startseite.
+// Inhalt: src/landingpage/zeiterfassung.html, Funktionsblock aus bloecke/.
+import landingpage from '../landingpage/index.html?raw';
+import inhalt from '../landingpage/zeiterfassung.html?raw';
+import arbeitszeit from '../landingpage/bloecke/arbeitszeit.html?raw';
+import { baueEigeneSeite, produktleiste, kopfzeile } from '../landingpage/seite';
+import { ACC_SKRIPT } from '../landingpage/module';
+
+const seite = baueEigeneSeite(landingpage, inhalt.replace('<!--@produktleiste-->', produktleiste('zeit')).replace('<!--@kopfzeile-->', kopfzeile('zeit')).replace('<!--@block-arbeitszeit-->', arbeitszeit) + ACC_SKRIPT, {
+  title: 'Digitale Zeiterfassung – gesetzeskonform | CTK Business Hub',
+  description:
+    'Digitale Arbeitszeiterfassung für Unternehmen: Kommen und Gehen per Browser, App oder Terminal, Urlaub, Krankmeldung und Arbeitszeitkonto. Gesetzeskonform, DSGVO-konform, ab 2,50 € je Mitarbeiter.',
+  canonical: '/zeiterfassung/',
+});
+---
+
+<Fragment set:html={seite} />
